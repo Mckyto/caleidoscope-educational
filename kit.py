@@ -448,62 +448,62 @@ DOMAINS = [
 LANGS = ["Engleză", "Franceză", "Spaniolă", "Germană", "Italiană", "Română"]
 
 PRODUCTS = [
-    dict(id=1, title="Engleză pentru începători A1–A2: 200 de exerciții + vocabular", cat="limbi-straine-vocabular", lang="Engleză", level="A1–A2", fmt="PDF", pages="124 pagini", price=49, old=69, badge="Bestseller", rating=4.9, votes=214, icon="globe"),
-    dict(id=2, title="500 de cuvinte esențiale în franceză – vocabular ilustrat", cat="limbi-straine-vocabular", lang="Franceză", level="A1", fmt="PDF", pages="78 pagini", price=39, old=0, badge="Nou", rating=4.8, votes=96, icon="globe"),
-    dict(id=3, title="Spaniolă de la zero: 60 de lecții cu dialoguri și exerciții", cat="limbi-straine-vocabular", lang="Spaniolă", level="A1–A2", fmt="PDF", pages="150 pagini", price=45, old=59, badge="", rating=4.7, votes=131, icon="globe"),
-    dict(id=4, title="Germană A1: vocabular pe teme + 80 de fișe de lucru", cat="limbi-straine-vocabular", lang="Germană", level="A1", fmt="PDF", pages="96 pagini", price=45, old=0, badge="", rating=4.8, votes=88, icon="globe"),
-    dict(id=5, title="Italiană pentru călătorii: expresii utile + audio", cat="limbi-straine-vocabular", lang="Italiană", level="A1–A2", fmt="PDF + MP3", pages="62 pagini · 55 min", price=55, old=75, badge="Pachet", rating=4.9, votes=142, icon="globe"),
-    dict(id=6, title="Rezumat „Romeo și Julieta” – Shakespeare (analiză + personaje)", cat="rezumate-si-eseuri", lang="Română", level="Liceu", fmt="PDF", pages="32 pagini", price=19, old=25, badge="Bestseller", rating=4.9, votes=389, icon="file"),
-    dict(id=7, title="Eseu: tema și viziunea despre lume în „Moromeții”", cat="rezumate-si-eseuri", lang="Română", level="Bac", fmt="PDF", pages="26 pagini", price=24, old=0, badge="", rating=4.8, votes=176, icon="file"),
-    dict(id=8, title="Rezumat „Ion” de Liviu Rebreanu + fișe de personaje", cat="rezumate-si-eseuri", lang="Română", level="Liceu", fmt="PDF", pages="38 pagini", price=22, old=0, badge="", rating=4.7, votes=154, icon="file"),
-    dict(id=9, title="Schițe și conspecte: Literatura română, clasa a IX-a", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="84 pagini", price=29, old=0, badge="", rating=4.6, votes=97, icon="notes"),
-    dict(id=10, title="Fișe de lucru Matematică clasa a V-a – 200 de exerciții cu barem", cat="exercitii-si-fise-de-lucru", lang="Română", level="Primar/Gimnaziu", fmt="PDF", pages="110 pagini", price=35, old=45, badge="", rating=4.8, votes=203, icon="edit"),
-    dict(id=11, title="Limba română clasele I–IV: pachet complet de fișe", cat="exercitii-si-fise-de-lucru", lang="Română", level="Primar", fmt="PDF", pages="180 pagini", price=39, old=55, badge="Bestseller", rating=4.9, votes=267, icon="edit"),
-    dict(id=12, title="30 de povești ilustrate pentru copii (4–9 ani)", cat="povesti-si-carti-de-lectura", lang="Română", level="Preșcolari", fmt="PDF", pages="92 pagini", price=45, old=0, badge="", rating=4.9, votes=188, icon="story"),
-    dict(id=13, title="Povești educative + exerciții de înțelegere a textului", cat="povesti-si-carti-de-lectura", lang="Română", level="Primar", fmt="PDF", pages="74 pagini", price=32, old=0, badge="", rating=4.7, votes=121, icon="story"),
-    dict(id=14, title="Hartă politică Europa – printabilă A3 (alb/negru + color)", cat="harti-si-atlase", lang="Română", level="Toate", fmt="PDF", pages="6 fișiere", price=25, old=0, badge="", rating=4.8, votes=76, icon="map"),
-    dict(id=15, title="Atlas istoric: harta României 1918–1940", cat="harti-si-atlase", lang="Română", level="Liceu", fmt="PDF", pages="22 pagini", price=29, old=0, badge="", rating=4.7, votes=54, icon="map"),
-    dict(id=16, title="Audiobook: Povești de noapte bună, volumul 1", cat="audiobookuri", lang="Română", level="3–8 ani", fmt="MP3", pages="3 h 10 min", price=35, old=49, badge="Audio", rating=4.9, votes=143, icon="audio"),
-    dict(id=17, title="Audiobook: Engleză pentru începători – ascultă și repetă", cat="audiobookuri", lang="Engleză", level="A1", fmt="MP3", pages="2 h 25 min", price=49, old=65, badge="Audio", rating=4.8, votes=119, icon="audio"),
-    dict(id=18, title="Cum alegi tema de licență (Psihologie) – ghid + 60 de idei", cat="licenta-si-disertatie", lang="Română", level="Studenți", fmt="PDF", pages="48 pagini", price=59, old=0, badge="Bestseller", rating=4.9, votes=211, icon="cap"),
-    dict(id=19, title="Structură de disertație – Drept penal (model + bibliografie)", cat="licenta-si-disertatie", lang="Română", level="Master", fmt="PDF", pages="42 pagini", price=69, old=89, badge="", rating=4.8, votes=104, icon="cap"),
-    dict(id=20, title="120 de teme de licență: Psihologie, Drept, Criminalistică", cat="licenta-si-disertatie", lang="Română", level="Studenți", fmt="PDF", pages="56 pagini", price=79, old=99, badge="Nou", rating=4.9, votes=167, icon="cap"),
-    dict(id=21, title="Plan de lucru științific: model complet + exemplu redactat", cat="planuri-de-lucru-stiintifice", lang="Română", level="Studenți", fmt="PDF + DOCX", pages="34 pagini", price=55, old=0, badge="", rating=4.7, votes=92, icon="science"),
-    dict(id=22, title="Introducere în psihiatrie – sinteze de studiu", cat="literatura-de-specialitate", lang="Română", level="Studenți", fmt="PDF", pages="132 pagini", price=65, old=0, badge="", rating=4.8, votes=87, icon="brain"),
-    dict(id=23, title="Criminalistica pe înțelesul tuturor: ghid de studiu ilustrat", cat="literatura-de-specialitate", lang="Română", level="Studenți", fmt="PDF", pages="108 pagini", price=59, old=75, badge="", rating=4.9, votes=133, icon="search"),
-    dict(id=24, title="Vocabular juridic: engleză–franceză pentru juriști", cat="limbi-straine-vocabular", lang="Engleză", level="B1–B2", fmt="PDF", pages="64 pagini", price=49, old=0, badge="", rating=4.7, votes=63, icon="lib"),
-    dict(id=25, title="Sinteze de Biologie pentru clasa a XII-a: 12 unități + 300 de întrebări", cat="carti-si-materiale-scolare", lang="Română", level="Liceu", fmt="PDF", pages="118 pagini", price=45, old=0, badge="Nou", rating=4.8, votes=41, icon="book"),
-    dict(id=26, title="Matematică clasa a VIII-a: 250 de exerciții gradate cu barem", cat="carti-si-materiale-scolare", lang="Română", level="Primar/Gimnaziu", fmt="PDF", pages="132 pagini", price=42, old=55, badge="", rating=4.7, votes=67, icon="book"),
-    dict(id=27, title="Enunțuri de bac Matematică: 40 de subiecte rezolvate pas cu pas", cat="exercitii-si-fise-de-lucru", lang="Română", level="Bac", fmt="PDF", pages="96 pagini", price=49, old=65, badge="Bestseller", rating=4.9, votes=88, icon="edit"),
-    dict(id=28, title="Rezumat „Balul mitomanilor” – Marin Preda (structură + personaje)", cat="rezumate-si-eseuri", lang="Română", level="Liceu", fmt="PDF", pages="30 pagini", price=19, old=0, badge="", rating=4.8, votes=35, icon="file"),
-    dict(id=29, title="Eseu: conflictul generațiilor în „Ion” – model + 3 variante", cat="rezumate-si-eseuri", lang="Română", level="Bac", fmt="PDF", pages="18 pagini", price=22, old=0, badge="", rating=4.7, votes=28, icon="file"),
-    dict(id=30, title="Conspecte: Istoria României și a românilor, clasa a XII-a", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="88 pagini", price=32, old=0, badge="Nou", rating=4.7, votes=24, icon="notes"),
-    dict(id=31, title="Atlas geografic mondial: 24 de hărți tematice printabile A3", cat="harti-si-atlase", lang="Română", level="Toate", fmt="PDF", pages="24 fișiere", price=29, old=39, badge="", rating=4.8, votes=31, icon="map"),
-    dict(id=32, title="Audiobook: Povești populare românești, volumul 2 (24 de povești)", cat="audiobookuri", lang="Română", level="3–8 ani", fmt="MP3", pages="2 h 45 min", price=35, old=0, badge="Audio", rating=4.9, votes=47, icon="audio"),
-    dict(id=33, title="Ghid de documentare: norme APA 7 + 120 de exemple de citare", cat="licenta-si-disertatie", lang="Română", level="Studenți", fmt="PDF + DOCX", pages="38 pagini", price=39, old=0, badge="Nou", rating=4.8, votes=22, icon="cap"),
-    dict(id=34, title="Drept constituțional – sinteze de studiu pentru facultate", cat="literatura-de-specialitate", lang="Română", level="Studenți", fmt="PDF", pages="96 pagini", price=59, old=75, badge="", rating=4.8, votes=38, icon="shield"),
-    dict(id=35, title="Schiță ilustrată: „O scrisoare pierdută” de I.L. Caragiale – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="1 fișă A3", price=19, old=0, badge="Nou", rating=4.9, votes=12, icon="story", img="uploads/schita-o-scrisoare-pierduta.jpg", preview="uploads/preview/schita-o-scrisoare-pierduta.jpg"),
-    dict(id=36, title="Schiță ilustrată: „Plumb” de George Bacovia – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="1 fișă A3", price=19, old=0, badge="Nou", rating=4.8, votes=9, icon="book", img="uploads/schita-plumb.jpg", preview="uploads/preview/schita-plumb.jpg"),
-    dict(id=37, title="Rezumat „Enigma Otiliei” – G. Călinescu (structură + personaje)", cat="rezumate-si-eseuri", lang="Română", level="Liceu", fmt="PDF", pages="34 pagini", price=19, old=0, badge="", rating=4.8, votes=52, icon="file"),
-    dict(id=38, title="Eseu: umorul ca critică a societății în „O scrisoare pierdută”", cat="rezumate-si-eseuri", lang="Română", level="Bac", fmt="PDF", pages="20 pagini", price=22, old=0, badge="", rating=4.7, votes=31, icon="file"),
-    dict(id=39, title="Schiță ilustrată: „Ispita” de Ion Slavici – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="1 fișă A3", price=19, old=0, badge="Nou", rating=4.9, votes=11, icon="story"),
-    dict(id=40, title="Schiță ilustrată: „Fuga” de George Bacovia – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="1 fișă A3", price=19, old=0, badge="Nou", rating=4.8, votes=9, icon="book"),
-    dict(id=41, title="Fișe de lucru: Fizică clasa a IX-a – 120 de exerciții cu barem", cat="exercitii-si-fise-de-lucru", lang="Română", level="Primar/Gimnaziu", fmt="PDF", pages="88 pagini", price=35, old=0, badge="", rating=4.7, votes=64, icon="edit"),
-    dict(id=42, title="Matematică clasa a VI-a: 180 de exerciții – fracții și procente cu barem", cat="exercitii-si-fise-de-lucru", lang="Română", level="Primar/Gimnaziu", fmt="PDF", pages="104 pagini", price=35, old=45, badge="", rating=4.8, votes=73, icon="edit"),
-    dict(id=43, title="Limba engleză clasa a VII-a: 90 de fișe de gramatică și vocabular", cat="exercitii-si-fise-de-lucru", lang="Engleză", level="Primar/Gimnaziu", fmt="PDF", pages="90 pagini", price=39, old=0, badge="Bestseller", rating=4.9, votes=95, icon="edit"),
-    dict(id=44, title="25 de povești despre prietenie pentru copii (6–10 ani)", cat="povesti-si-carti-de-lectura", lang="Română", level="Primar", fmt="PDF", pages="86 pagini", price=39, old=0, badge="", rating=4.8, votes=58, icon="story"),
-    dict(id=45, title="Ghid de comentariu: cărți de lectură, clasa a V-a + 12 fișe", cat="povesti-si-carti-de-lectura", lang="Română", level="Primar", fmt="PDF", pages="46 pagini", price=29, old=0, badge="Nou", rating=4.7, votes=14, icon="story"),
-    dict(id=46, title="Harta fizică a României – detaliată, printabilă A3 (color + alb/negru)", cat="harti-si-atlase", lang="Română", level="Toate", fmt="PDF", pages="4 fișiere", price=19, old=25, badge="", rating=4.8, votes=43, icon="map"),
-    dict(id=47, title="16 hărți de geografie economică pentru bac – fișe tematice", cat="harti-si-atlase", lang="Română", level="Liceu", fmt="PDF", pages="16 fișiere", price=25, old=0, badge="", rating=4.7, votes=36, icon="map"),
-    dict(id=48, title="Audiobook: Poezie clasică română – 30 de poezii citite", cat="audiobookuri", lang="Română", level="Toate", fmt="MP3", pages="1 h 10 min", price=29, old=0, badge="Audio", rating=4.9, votes=66, icon="audio"),
-    dict(id=49, title="Audiobook: Vocabular englez A2 – lecții audio + transcriere", cat="audiobookuri", lang="Engleză", level="A2", fmt="MP3", pages="1 h 40 min", price=39, old=0, badge="Audio", rating=4.8, votes=27, icon="audio"),
-    dict(id=50, title="Cum redactezi un referat: structură, norme de redactare + exemple", cat="licenta-si-disertatie", lang="Română", level="Studenți", fmt="PDF", pages="36 pagini", price=29, old=0, badge="", rating=4.7, votes=48, icon="cap"),
-    dict(id=51, title="Metodologia cercetării: chestionare, eșantionare, analize de bază", cat="licenta-si-disertatie", lang="Română", level="Studenți", fmt="PDF + DOCX", pages="44 pagini", price=45, old=59, badge="", rating=4.8, votes=39, icon="cap"),
-    dict(id=52, title="Plan de cercetare de piață: model complet + chestionar editabil", cat="planuri-de-lucru-stiintifice", lang="Română", level="Studenți", fmt="PDF + DOCX", pages="40 pagini", price=49, old=0, badge="Nou", rating=4.8, votes=10, icon="science"),
-    dict(id=53, title="Psihologia educației – sinteze de studiu pentru facultate", cat="literatura-de-specialitate", lang="Română", level="Studenți", fmt="PDF", pages="124 pagini", price=65, old=0, badge="Nou", rating=4.9, votes=18, icon="brain"),
-    dict(id=54, title="800 de termeni psihologici: definiții esențiale + exemple de utilizare", cat="literatura-de-specialitate", lang="Română", level="Studenți", fmt="PDF", pages="156 pagini", price=59, old=0, badge="", rating=4.8, votes=57, icon="brain"),
-    dict(id=55, title="Sinteze de Fizică pentru clasa a X-a + 200 de probleme rezolvate", cat="carti-si-materiale-scolare", lang="Română", level="Liceu", fmt="PDF", pages="108 pagini", price=45, old=0, badge="", rating=4.8, votes=61, icon="book"),
-    dict(id=56, title="Chimie clasa a XI-a: 250 de probleme rezolvate pe capitole", cat="carti-si-materiale-scolare", lang="Română", level="Liceu", fmt="PDF", pages="126 pagini", price=49, old=65, badge="Bestseller", rating=4.9, votes=112, icon="book"),
+    dict(id=1, title="Engleză pentru începători A1–A2: 200 de exerciții + vocabular", cat="limbi-straine-vocabular", lang="Engleză", level="A1–A2", fmt="PDF", pages="124 pagini", price=49, old=69, badge="Bestseller", icon="globe"),
+    dict(id=2, title="500 de cuvinte esențiale în franceză – vocabular ilustrat", cat="limbi-straine-vocabular", lang="Franceză", level="A1", fmt="PDF", pages="78 pagini", price=39, old=0, badge="Nou", icon="globe"),
+    dict(id=3, title="Spaniolă de la zero: 60 de lecții cu dialoguri și exerciții", cat="limbi-straine-vocabular", lang="Spaniolă", level="A1–A2", fmt="PDF", pages="150 pagini", price=45, old=59, badge="", icon="globe"),
+    dict(id=4, title="Germană A1: vocabular pe teme + 80 de fișe de lucru", cat="limbi-straine-vocabular", lang="Germană", level="A1", fmt="PDF", pages="96 pagini", price=45, old=0, badge="", icon="globe"),
+    dict(id=5, title="Italiană pentru călătorii: expresii utile + audio", cat="limbi-straine-vocabular", lang="Italiană", level="A1–A2", fmt="PDF + MP3", pages="62 pagini · 55 min", price=55, old=75, badge="Pachet", icon="globe"),
+    dict(id=6, title="Rezumat „Romeo și Julieta” – Shakespeare (analiză + personaje)", cat="rezumate-si-eseuri", lang="Română", level="Liceu", fmt="PDF", pages="32 pagini", price=19, old=25, badge="Bestseller", icon="file"),
+    dict(id=7, title="Eseu: tema și viziunea despre lume în „Moromeții”", cat="rezumate-si-eseuri", lang="Română", level="Bac", fmt="PDF", pages="26 pagini", price=24, old=0, badge="", icon="file"),
+    dict(id=8, title="Rezumat „Ion” de Liviu Rebreanu + fișe de personaje", cat="rezumate-si-eseuri", lang="Română", level="Liceu", fmt="PDF", pages="38 pagini", price=22, old=0, badge="", icon="file"),
+    dict(id=9, title="Schițe și conspecte: Literatura română, clasa a IX-a", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="84 pagini", price=29, old=0, badge="", icon="notes"),
+    dict(id=10, title="Fișe de lucru Matematică clasa a V-a – 200 de exerciții cu barem", cat="exercitii-si-fise-de-lucru", lang="Română", level="Primar/Gimnaziu", fmt="PDF", pages="110 pagini", price=35, old=45, badge="", icon="edit"),
+    dict(id=11, title="Limba română clasele I–IV: pachet complet de fișe", cat="exercitii-si-fise-de-lucru", lang="Română", level="Primar", fmt="PDF", pages="180 pagini", price=39, old=55, badge="Bestseller", icon="edit"),
+    dict(id=12, title="30 de povești ilustrate pentru copii (4–9 ani)", cat="povesti-si-carti-de-lectura", lang="Română", level="Preșcolari", fmt="PDF", pages="92 pagini", price=45, old=0, badge="", icon="story"),
+    dict(id=13, title="Povești educative + exerciții de înțelegere a textului", cat="povesti-si-carti-de-lectura", lang="Română", level="Primar", fmt="PDF", pages="74 pagini", price=32, old=0, badge="", icon="story"),
+    dict(id=14, title="Hartă politică Europa – printabilă A3 (alb/negru + color)", cat="harti-si-atlase", lang="Română", level="Toate", fmt="PDF", pages="6 fișiere", price=25, old=0, badge="", icon="map"),
+    dict(id=15, title="Atlas istoric: harta României 1918–1940", cat="harti-si-atlase", lang="Română", level="Liceu", fmt="PDF", pages="22 pagini", price=29, old=0, badge="", icon="map"),
+    dict(id=16, title="Audiobook: Povești de noapte bună, volumul 1", cat="audiobookuri", lang="Română", level="3–8 ani", fmt="MP3", pages="3 h 10 min", price=35, old=49, badge="Audio", icon="audio"),
+    dict(id=17, title="Audiobook: Engleză pentru începători – ascultă și repetă", cat="audiobookuri", lang="Engleză", level="A1", fmt="MP3", pages="2 h 25 min", price=49, old=65, badge="Audio", icon="audio"),
+    dict(id=18, title="Cum alegi tema de licență (Psihologie) – ghid + 60 de idei", cat="licenta-si-disertatie", lang="Română", level="Studenți", fmt="PDF", pages="48 pagini", price=59, old=0, badge="Bestseller", icon="cap"),
+    dict(id=19, title="Structură de disertație – Drept penal (model + bibliografie)", cat="licenta-si-disertatie", lang="Română", level="Master", fmt="PDF", pages="42 pagini", price=69, old=89, badge="", icon="cap"),
+    dict(id=20, title="120 de teme de licență: Psihologie, Drept, Criminalistică", cat="licenta-si-disertatie", lang="Română", level="Studenți", fmt="PDF", pages="56 pagini", price=79, old=99, badge="Nou", icon="cap"),
+    dict(id=21, title="Plan de lucru științific: model complet + exemplu redactat", cat="planuri-de-lucru-stiintifice", lang="Română", level="Studenți", fmt="PDF + DOCX", pages="34 pagini", price=55, old=0, badge="", icon="science"),
+    dict(id=22, title="Introducere în psihiatrie – sinteze de studiu", cat="literatura-de-specialitate", lang="Română", level="Studenți", fmt="PDF", pages="132 pagini", price=65, old=0, badge="", icon="brain"),
+    dict(id=23, title="Criminalistica pe înțelesul tuturor: ghid de studiu ilustrat", cat="literatura-de-specialitate", lang="Română", level="Studenți", fmt="PDF", pages="108 pagini", price=59, old=75, badge="", icon="search"),
+    dict(id=24, title="Vocabular juridic: engleză–franceză pentru juriști", cat="limbi-straine-vocabular", lang="Engleză", level="B1–B2", fmt="PDF", pages="64 pagini", price=49, old=0, badge="", icon="lib"),
+    dict(id=25, title="Sinteze de Biologie pentru clasa a XII-a: 12 unități + 300 de întrebări", cat="carti-si-materiale-scolare", lang="Română", level="Liceu", fmt="PDF", pages="118 pagini", price=45, old=0, badge="Nou", icon="book"),
+    dict(id=26, title="Matematică clasa a VIII-a: 250 de exerciții gradate cu barem", cat="carti-si-materiale-scolare", lang="Română", level="Primar/Gimnaziu", fmt="PDF", pages="132 pagini", price=42, old=55, badge="", icon="book"),
+    dict(id=27, title="Enunțuri de bac Matematică: 40 de subiecte rezolvate pas cu pas", cat="exercitii-si-fise-de-lucru", lang="Română", level="Bac", fmt="PDF", pages="96 pagini", price=49, old=65, badge="Bestseller", icon="edit"),
+    dict(id=28, title="Rezumat „Balul mitomanilor” – Marin Preda (structură + personaje)", cat="rezumate-si-eseuri", lang="Română", level="Liceu", fmt="PDF", pages="30 pagini", price=19, old=0, badge="", icon="file"),
+    dict(id=29, title="Eseu: conflictul generațiilor în „Ion” – model + 3 variante", cat="rezumate-si-eseuri", lang="Română", level="Bac", fmt="PDF", pages="18 pagini", price=22, old=0, badge="", icon="file"),
+    dict(id=30, title="Conspecte: Istoria României și a românilor, clasa a XII-a", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="88 pagini", price=32, old=0, badge="Nou", icon="notes"),
+    dict(id=31, title="Atlas geografic mondial: 24 de hărți tematice printabile A3", cat="harti-si-atlase", lang="Română", level="Toate", fmt="PDF", pages="24 fișiere", price=29, old=39, badge="", icon="map"),
+    dict(id=32, title="Audiobook: Povești populare românești, volumul 2 (24 de povești)", cat="audiobookuri", lang="Română", level="3–8 ani", fmt="MP3", pages="2 h 45 min", price=35, old=0, badge="Audio", icon="audio"),
+    dict(id=33, title="Ghid de documentare: norme APA 7 + 120 de exemple de citare", cat="licenta-si-disertatie", lang="Română", level="Studenți", fmt="PDF + DOCX", pages="38 pagini", price=39, old=0, badge="Nou", icon="cap"),
+    dict(id=34, title="Drept constituțional – sinteze de studiu pentru facultate", cat="literatura-de-specialitate", lang="Română", level="Studenți", fmt="PDF", pages="96 pagini", price=59, old=75, badge="", icon="shield"),
+    dict(id=35, title="Schiță ilustrată: „O scrisoare pierdută” de I.L. Caragiale – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="1 fișă A3", price=19, old=0, badge="Nou", icon="story", img="uploads/schita-o-scrisoare-pierduta.jpg", preview="uploads/preview/schita-o-scrisoare-pierduta.jpg"),
+    dict(id=36, title="Schiță ilustrată: „Plumb” de George Bacovia – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="1 fișă A3", price=19, old=0, badge="Nou", icon="book", img="uploads/schita-plumb.jpg", preview="uploads/preview/schita-plumb.jpg"),
+    dict(id=37, title="Rezumat „Enigma Otiliei” – G. Călinescu (structură + personaje)", cat="rezumate-si-eseuri", lang="Română", level="Liceu", fmt="PDF", pages="34 pagini", price=19, old=0, badge="", icon="file"),
+    dict(id=38, title="Eseu: umorul ca critică a societății în „O scrisoare pierdută”", cat="rezumate-si-eseuri", lang="Română", level="Bac", fmt="PDF", pages="20 pagini", price=22, old=0, badge="", icon="file"),
+    dict(id=39, title="Schiță ilustrată: „Ispita” de Ion Slavici – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="1 fișă A3", price=19, old=0, badge="Nou", icon="story"),
+    dict(id=40, title="Schiță ilustrată: „Fuga” de George Bacovia – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="1 fișă A3", price=19, old=0, badge="Nou", icon="book"),
+    dict(id=41, title="Fișe de lucru: Fizică clasa a IX-a – 120 de exerciții cu barem", cat="exercitii-si-fise-de-lucru", lang="Română", level="Primar/Gimnaziu", fmt="PDF", pages="88 pagini", price=35, old=0, badge="", icon="edit"),
+    dict(id=42, title="Matematică clasa a VI-a: 180 de exerciții – fracții și procente cu barem", cat="exercitii-si-fise-de-lucru", lang="Română", level="Primar/Gimnaziu", fmt="PDF", pages="104 pagini", price=35, old=45, badge="", icon="edit"),
+    dict(id=43, title="Limba engleză clasa a VII-a: 90 de fișe de gramatică și vocabular", cat="exercitii-si-fise-de-lucru", lang="Engleză", level="Primar/Gimnaziu", fmt="PDF", pages="90 pagini", price=39, old=0, badge="Bestseller", icon="edit"),
+    dict(id=44, title="25 de povești despre prietenie pentru copii (6–10 ani)", cat="povesti-si-carti-de-lectura", lang="Română", level="Primar", fmt="PDF", pages="86 pagini", price=39, old=0, badge="", icon="story"),
+    dict(id=45, title="Ghid de comentariu: cărți de lectură, clasa a V-a + 12 fișe", cat="povesti-si-carti-de-lectura", lang="Română", level="Primar", fmt="PDF", pages="46 pagini", price=29, old=0, badge="Nou", icon="story"),
+    dict(id=46, title="Harta fizică a României – detaliată, printabilă A3 (color + alb/negru)", cat="harti-si-atlase", lang="Română", level="Toate", fmt="PDF", pages="4 fișiere", price=19, old=25, badge="", icon="map"),
+    dict(id=47, title="16 hărți de geografie economică pentru bac – fișe tematice", cat="harti-si-atlase", lang="Română", level="Liceu", fmt="PDF", pages="16 fișiere", price=25, old=0, badge="", icon="map"),
+    dict(id=48, title="Audiobook: Poezie clasică română – 30 de poezii citite", cat="audiobookuri", lang="Română", level="Toate", fmt="MP3", pages="1 h 10 min", price=29, old=0, badge="Audio", icon="audio"),
+    dict(id=49, title="Audiobook: Vocabular englez A2 – lecții audio + transcriere", cat="audiobookuri", lang="Engleză", level="A2", fmt="MP3", pages="1 h 40 min", price=39, old=0, badge="Audio", icon="audio"),
+    dict(id=50, title="Cum redactezi un referat: structură, norme de redactare + exemple", cat="licenta-si-disertatie", lang="Română", level="Studenți", fmt="PDF", pages="36 pagini", price=29, old=0, badge="", icon="cap"),
+    dict(id=51, title="Metodologia cercetării: chestionare, eșantionare, analize de bază", cat="licenta-si-disertatie", lang="Română", level="Studenți", fmt="PDF + DOCX", pages="44 pagini", price=45, old=59, badge="", icon="cap"),
+    dict(id=52, title="Plan de cercetare de piață: model complet + chestionar editabil", cat="planuri-de-lucru-stiintifice", lang="Română", level="Studenți", fmt="PDF + DOCX", pages="40 pagini", price=49, old=0, badge="Nou", icon="science"),
+    dict(id=53, title="Psihologia educației – sinteze de studiu pentru facultate", cat="literatura-de-specialitate", lang="Română", level="Studenți", fmt="PDF", pages="124 pagini", price=65, old=0, badge="Nou", icon="brain"),
+    dict(id=54, title="800 de termeni psihologici: definiții esențiale + exemple de utilizare", cat="literatura-de-specialitate", lang="Română", level="Studenți", fmt="PDF", pages="156 pagini", price=59, old=0, badge="", icon="brain"),
+    dict(id=55, title="Sinteze de Fizică pentru clasa a X-a + 200 de probleme rezolvate", cat="carti-si-materiale-scolare", lang="Română", level="Liceu", fmt="PDF", pages="108 pagini", price=45, old=0, badge="", icon="book"),
+    dict(id=56, title="Chimie clasa a XI-a: 250 de probleme rezolvate pe capitole", cat="carti-si-materiale-scolare", lang="Română", level="Liceu", fmt="PDF", pages="126 pagini", price=49, old=65, badge="Bestseller", icon="book"),
 ]
 
 # --- Produse adăugate din panoul de administrare (admin.html -> admin/produse-admin.json) ---
@@ -613,19 +613,20 @@ SITE_URL = "https://mckyto.github.io/caleidoscope-educational/"
 
 
 def file_info(p):
-    """Fișierul real al unui produs (`img`) + previzualizarea blurată (`preview`) afișată înainte de cumpărare.
+    """Doar previzualizarea blurată (`preview`) a unui produs cu fișier real.
 
-    Fișierul complet nu este niciodată încărcat în pagină până când produsul nu apare într-o comandă
-    (vezi `Caleido.applyLocks` în JS-ul comun). Returnează None pentru produsele fără fișier real.
+    Fișierul complet NU se publică pe site (nici în repo, nici în JS): se păstrează în afara
+    repo-ului și se trimite manual pe e-mail după confirmarea plății Aircash.
+    Returnează None pentru produsele fără fișier real.
     """
     img = p.get("img", "")
     if not img:
         return None
     preview = p.get("preview") or ("uploads/preview/" + img.rsplit("/", 1)[-1])
-    return {"full": img, "preview": preview, "title": p["title"], "ext": img.rsplit(".", 1)[-1].upper()}
+    return {"preview": preview, "title": p["title"], "ext": img.rsplit(".", 1)[-1].upper()}
 
 
-# id -> {full, preview, title, ext}; injectat în JS-ul comun (footer) ca `FILES`
+# id -> {preview, title, ext} (fără fișierul complet); injectat în JS-ul comun (footer) ca `FILES`
 FILES = {str(p["id"]): file_info(p) for p in PRODUCTS if p.get("img")}
 
 def head(title, desc, active, page=None, noindex=False):
@@ -746,10 +747,8 @@ FOOTER = """
       <div>
         <h4>Suport clienți</h4>
         <ul>
-          <li>Luni–Vineri: 09:00 – 18:00</li>
-          <li><a href="mailto:contact@caleidoscope-educational.ro">contact@caleidoscope-educational.ro</a></li>
-          <li><a href="tel:+40700000000">+40 700 000 000</a></li>
-          <li>Livrare instantă prin descărcare</li>
+          <li>Plată manuală prin Aircash: 0792255103</li>
+          <li>Livrare pe e-mail după confirmarea plății</li>
         </ul>
       </div>
     </div>
@@ -798,7 +797,7 @@ FOOTER = """
   }
 
   /* --- produse cumpărate: derivate din comenzile salvate pe acest dispozitiv (caleido_orders) ---
-     Plata este manuală (Revolut): checkout-ul salvează comenzile cu paid:false și deblocarea
+     Plata este manuală (Aircash): checkout-ul salvează comenzile cu paid:false și deblocarea
      automată este oprită — contează doar comenzile marcate manual cu paid:true (din consola de
      administrare/browser, după ce banii au ajuns efectiv). Fișierele se trimit oricum pe e-mail. */
   var OKEY='caleido_orders', FILES=__FILES__;
@@ -819,14 +818,9 @@ FOOTER = """
       var id=String(c.dataset.id), f=FILES[id]; if(!f) return;
       var ok=own.indexOf(id)>-1, img=c.querySelector('.photo'), a=c.querySelector('.photo-link');
       c.classList.toggle('owned',ok); c.classList.toggle('locked',!ok);
-      if(img){
-        var src=ok?f.full:f.preview; if(img.getAttribute('src')!==src){ img.setAttribute('src',src) }
-        var t=img.dataset.alt||f.title; img.alt=ok?t:'Previzualizare blurată: '+t;
-      }
-      if(a){
-        if(ok){ a.href=f.full; a.target='_blank'; a.rel='noopener'; a.title='Deschide în mărime completă' }
-        else { a.href=a.dataset.lockedHref||('produs.html?id='+id); a.removeAttribute('target'); a.removeAttribute('rel'); a.title='Se deblochează după cumpărare' }
-      }
+      /* Fișierul complet nu e pe site: rămâne previzualizarea blurată; livrarea se face pe e-mail. */
+      if(img && img.getAttribute('src')!==f.preview){ img.setAttribute('src',f.preview) }
+      if(a){ a.href=a.dataset.lockedHref||('produs.html?id='+id); a.removeAttribute('target'); a.removeAttribute('rel'); a.title=ok?'Achiziționat — trimis pe e-mail':'Previzualizare blurată' }
     });
     document.querySelectorAll('[data-owned-only]').forEach(function(el){ el.hidden=own.indexOf(String(el.dataset.ownedOnly))<0 });
     document.querySelectorAll('[data-locked-only]').forEach(function(el){ el.hidden=own.indexOf(String(el.dataset.lockedOnly))>-1 });
@@ -895,16 +889,13 @@ def product_card(p):
         '<a class="photo-link" href="produs.html?id=%(id)d" title="Se deblochează după cumpărare">'
         '<img class="photo" src="%(preview)s" alt="Previzualizare blurată: %(title)s" data-alt="%(title)s" '
         'loading="lazy" decoding="async" width="200" height="300" draggable="false"></a>\n        '
-        '<span class="lock">%(lock)s Se deblochează după cumpărare</span>'
+        '<span class="lock">%(lock)s Previzualizare blurată</span>'
         '<span class="owned-tag">%(check)s Achiziționat</span>'
         % dict(id=p["id"], preview=f["preview"], title=title_attr, lock=svg("lock", 13, 2.2), check=svg("check", 12, 3))
     ) if f else ""
-    download = (
-        '\n        <a class="add" href="%s" download data-owned-only="%d" hidden>%s Descarcă</a>'
-        % (f["full"], p["id"], svg("download", 15, 2))
-    ) if f else ""
+    download = ""  # fișierul complet nu se publică; livrare pe e-mail după plată
     return """
-    <article class="card reveal" data-id="%(id)d" data-cat="%(cat)s" data-lang="%(lang)s" data-level="%(level)s" data-fmt="%(fmt)s" data-price="%(price)d" data-votes="%(votes)s" data-rating="%(rating)s" data-title="%(title_lower)s">
+    <article class="card reveal" data-id="%(id)d" data-cat="%(cat)s" data-lang="%(lang)s" data-level="%(level)s" data-fmt="%(fmt)s" data-price="%(price)d" data-title="%(title_lower)s">
       <div class="cover%(has_img)s"%(cover_data)s style="background:%(grad)s">
         %(photo)s%(badge)s
         <button class="wish" data-id="%(id)d" aria-label="Adaugă la favorite">%(heart)s</button>
@@ -915,10 +906,9 @@ def product_card(p):
         <span class="cat">%(cattitle)s</span>
         <h3><a href="produs.html?id=%(id)d">%(title)s</a></h3>
         <div class="meta"><span>%(ficon)s %(pages)s</span><span>%(gicon)s %(lang)s</span><span class="level-pill">%(level)s</span></div>
-        <div class="rating">★ %(rating)s <small>(%(votes)s)</small></div>
       </div>
       <div class="card-foot">
-        <div class="price">%(price)d LEI %(old)s<div class="price-note">descărcare instantă</div></div>
+        <div class="price">%(price)d LEI %(old)s<div class="price-note">livrare pe e-mail după confirmarea plății</div></div>
         <button class="add" data-id="%(id)d" data-title="%(title_attr)s" data-price="%(price)d"%(locked_only)s>%(cart)s Adaugă</button>%(download)s
       </div>
     </article>""" % dict(
@@ -928,7 +918,7 @@ def product_card(p):
         has_img=" has-img locked" if f else "", cover_data=' data-id="%d"' % p["id"] if f else "",
         locked_only=' data-locked-only="%d"' % p["id"] if f else "",
         ficon=svg("file", 13, 2), gicon=svg("globe", 13, 2),
-        pages=p["pages"], rating=p["rating"], votes=p["votes"], cart=svg("cart", 15, 2))
+        pages=p["pages"], cart=svg("cart", 15, 2))
 
 def category_card(slug, title, desc, icon, grad):
     return """

@@ -531,10 +531,8 @@ section{padding:4rem 0}
       <div>
         <h4>Suport clienți</h4>
         <ul>
-          <li>Luni–Vineri: 09:00 – 18:00</li>
-          <li><a href="mailto:contact@caleidoscope-educational.ro">contact@caleidoscope-educational.ro</a></li>
-          <li><a href="tel:+40700000000">+40 700 000 000</a></li>
-          <li>Livrare instantă prin descărcare</li>
+          <li>Plată manuală prin Aircash: 0792255103</li>
+          <li>Livrare pe e-mail după confirmarea plății</li>
         </ul>
       </div>
     </div>
@@ -583,10 +581,10 @@ section{padding:4rem 0}
   }
 
   /* --- produse cumpărate: derivate din comenzile salvate pe acest dispozitiv (caleido_orders) ---
-     Plata este manuală (Revolut): checkout-ul salvează comenzile cu paid:false și deblocarea
+     Plata este manuală (Aircash): checkout-ul salvează comenzile cu paid:false și deblocarea
      automată este oprită — contează doar comenzile marcate manual cu paid:true (din consola de
      administrare/browser, după ce banii au ajuns efectiv). Fișierele se trimit oricum pe e-mail. */
-  var OKEY='caleido_orders', FILES={"35": {"full": "uploads/schita-o-scrisoare-pierduta.jpg", "preview": "uploads/preview/schita-o-scrisoare-pierduta.jpg", "title": "Schiță ilustrată: „O scrisoare pierdută” de I.L. Caragiale – analiză completă", "ext": "JPG"}, "36": {"full": "uploads/schita-plumb.jpg", "preview": "uploads/preview/schita-plumb.jpg", "title": "Schiță ilustrată: „Plumb” de George Bacovia – analiză completă", "ext": "JPG"}};
+  var OKEY='caleido_orders', FILES={"35": {"preview": "uploads/preview/schita-o-scrisoare-pierduta.jpg", "title": "Schiță ilustrată: „O scrisoare pierdută” de I.L. Caragiale – analiză completă", "ext": "JPG"}, "36": {"preview": "uploads/preview/schita-plumb.jpg", "title": "Schiță ilustrată: „Plumb” de George Bacovia – analiză completă", "ext": "JPG"}};
   function getOwned(){
     var ids=[];
     read(OKEY).forEach(function(o){ if(!(o&&o.paid===true)) return; (o.items||[]).forEach(function(it){ var id=String(it.id); if(ids.indexOf(id)<0) ids.push(id) }) });
@@ -604,14 +602,9 @@ section{padding:4rem 0}
       var id=String(c.dataset.id), f=FILES[id]; if(!f) return;
       var ok=own.indexOf(id)>-1, img=c.querySelector('.photo'), a=c.querySelector('.photo-link');
       c.classList.toggle('owned',ok); c.classList.toggle('locked',!ok);
-      if(img){
-        var src=ok?f.full:f.preview; if(img.getAttribute('src')!==src){ img.setAttribute('src',src) }
-        var t=img.dataset.alt||f.title; img.alt=ok?t:'Previzualizare blurată: '+t;
-      }
-      if(a){
-        if(ok){ a.href=f.full; a.target='_blank'; a.rel='noopener'; a.title='Deschide în mărime completă' }
-        else { a.href=a.dataset.lockedHref||('produs.html?id='+id); a.removeAttribute('target'); a.removeAttribute('rel'); a.title='Se deblochează după cumpărare' }
-      }
+      /* Fișierul complet nu e pe site: rămâne previzualizarea blurată; livrarea se face pe e-mail. */
+      if(img && img.getAttribute('src')!==f.preview){ img.setAttribute('src',f.preview) }
+      if(a){ a.href=a.dataset.lockedHref||('produs.html?id='+id); a.removeAttribute('target'); a.removeAttribute('rel'); a.title=ok?'Achiziționat — trimis pe e-mail':'Previzualizare blurată' }
     });
     document.querySelectorAll('[data-owned-only]').forEach(function(el){ el.hidden=own.indexOf(String(el.dataset.ownedOnly))<0 });
     document.querySelectorAll('[data-locked-only]').forEach(function(el){ el.hidden=own.indexOf(String(el.dataset.lockedOnly))>-1 });

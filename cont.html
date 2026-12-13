@@ -419,7 +419,7 @@ section{padding:4rem 0}
 <div class="page-head"><div class="wrap">
   <div class="breadcrumb"><a href="index.html">Acasă</a> › <span>Contul meu</span></div>
   <h1>Contul meu</h1>
-  <p>Zona de client: comenzi, facturi, linkuri de descărcare și resursele salvate.</p>
+  <p>Zona de client: comenzi și resursele salvate.</p>
 </div></div>
 <section><div class="wrap grid-2">
   <div>
@@ -437,7 +437,7 @@ section{padding:4rem 0}
   <div>
     <div class="tile" id="filesTile" style="margin-bottom:1.2rem" hidden>
       <h3>Fișele tale</h3>
-      <p>Schițele cumpărate sunt deblocate: le poți vedea în mărime completă și descărca oricând.</p>
+      <p>Schițele cumpărate se trimit pe e-mail după confirmarea plății.</p>
       <div class="dl-list" id="files"></div>
     </div>
     <div class="tile" id="ordersTile">
@@ -447,8 +447,8 @@ section{padding:4rem 0}
     <div class="tile" style="margin-top:1.2rem">
       <h3>Ce găsești în cont</h3>
       <ul>
-        <li>Toate comenzile și facturile fiscale</li>
-        <li>Linkuri de descărcare valabile 12 luni</li>
+        <li>Comenzile tale de pe acest dispozitiv</li>
+        <li>Fișierele se trimit pe e-mail după confirmarea plății</li>
         <li>Versiunile actualizate ale resurselor cumpărate</li>
         <li>Lista de <a href="favorite.html" style="color:var(--violet);font-weight:700">favorite</a> și recomandări pe nivelul tău</li>
       </ul>
@@ -490,10 +490,8 @@ section{padding:4rem 0}
       <div>
         <h4>Suport clienți</h4>
         <ul>
-          <li>Luni–Vineri: 09:00 – 18:00</li>
-          <li><a href="mailto:contact@caleidoscope-educational.ro">contact@caleidoscope-educational.ro</a></li>
-          <li><a href="tel:+40700000000">+40 700 000 000</a></li>
-          <li>Livrare instantă prin descărcare</li>
+          <li>Plată manuală prin Aircash: 0792255103</li>
+          <li>Livrare pe e-mail după confirmarea plății</li>
         </ul>
       </div>
     </div>
@@ -542,10 +540,10 @@ section{padding:4rem 0}
   }
 
   /* --- produse cumpărate: derivate din comenzile salvate pe acest dispozitiv (caleido_orders) ---
-     Plata este manuală (Revolut): checkout-ul salvează comenzile cu paid:false și deblocarea
+     Plata este manuală (Aircash): checkout-ul salvează comenzile cu paid:false și deblocarea
      automată este oprită — contează doar comenzile marcate manual cu paid:true (din consola de
      administrare/browser, după ce banii au ajuns efectiv). Fișierele se trimit oricum pe e-mail. */
-  var OKEY='caleido_orders', FILES={"35": {"full": "uploads/schita-o-scrisoare-pierduta.jpg", "preview": "uploads/preview/schita-o-scrisoare-pierduta.jpg", "title": "Schiță ilustrată: „O scrisoare pierdută” de I.L. Caragiale – analiză completă", "ext": "JPG"}, "36": {"full": "uploads/schita-plumb.jpg", "preview": "uploads/preview/schita-plumb.jpg", "title": "Schiță ilustrată: „Plumb” de George Bacovia – analiză completă", "ext": "JPG"}};
+  var OKEY='caleido_orders', FILES={"35": {"preview": "uploads/preview/schita-o-scrisoare-pierduta.jpg", "title": "Schiță ilustrată: „O scrisoare pierdută” de I.L. Caragiale – analiză completă", "ext": "JPG"}, "36": {"preview": "uploads/preview/schita-plumb.jpg", "title": "Schiță ilustrată: „Plumb” de George Bacovia – analiză completă", "ext": "JPG"}};
   function getOwned(){
     var ids=[];
     read(OKEY).forEach(function(o){ if(!(o&&o.paid===true)) return; (o.items||[]).forEach(function(it){ var id=String(it.id); if(ids.indexOf(id)<0) ids.push(id) }) });
@@ -563,14 +561,9 @@ section{padding:4rem 0}
       var id=String(c.dataset.id), f=FILES[id]; if(!f) return;
       var ok=own.indexOf(id)>-1, img=c.querySelector('.photo'), a=c.querySelector('.photo-link');
       c.classList.toggle('owned',ok); c.classList.toggle('locked',!ok);
-      if(img){
-        var src=ok?f.full:f.preview; if(img.getAttribute('src')!==src){ img.setAttribute('src',src) }
-        var t=img.dataset.alt||f.title; img.alt=ok?t:'Previzualizare blurată: '+t;
-      }
-      if(a){
-        if(ok){ a.href=f.full; a.target='_blank'; a.rel='noopener'; a.title='Deschide în mărime completă' }
-        else { a.href=a.dataset.lockedHref||('produs.html?id='+id); a.removeAttribute('target'); a.removeAttribute('rel'); a.title='Se deblochează după cumpărare' }
-      }
+      /* Fișierul complet nu e pe site: rămâne previzualizarea blurată; livrarea se face pe e-mail. */
+      if(img && img.getAttribute('src')!==f.preview){ img.setAttribute('src',f.preview) }
+      if(a){ a.href=a.dataset.lockedHref||('produs.html?id='+id); a.removeAttribute('target'); a.removeAttribute('rel'); a.title=ok?'Achiziționat — trimis pe e-mail':'Previzualizare blurată' }
     });
     document.querySelectorAll('[data-owned-only]').forEach(function(el){ el.hidden=own.indexOf(String(el.dataset.ownedOnly))<0 });
     document.querySelectorAll('[data-locked-only]').forEach(function(el){ el.hidden=own.indexOf(String(el.dataset.lockedOnly))>-1 });
@@ -627,14 +620,14 @@ section{padding:4rem 0}
   /* Fișele reale deblocate prin cumpărare (Caleido.getOwned citește comenzile de pe acest dispozitiv) */
   var own=Caleido.getOwned().map(function(id){ return {id:id,f:Caleido.fileFor(id)} }).filter(function(x){ return x.f });
   if(own.length){ document.getElementById('filesTile').hidden=false;
-    document.getElementById('files').innerHTML=own.map(function(x){ return '<div class="dl-item"><a href="produs.html?id='+x.id+'">'+esc(x.f.title)+'</a><span class="acts"><a class="btn btn-ghost btn-sm" href="'+esc(x.f.full)+'" target="_blank" rel="noopener">Vezi</a><a class="btn btn-primary btn-sm" href="'+esc(x.f.full)+'" download>Descarcă ('+esc(x.f.ext)+')</a></span></div>' }).join(''); }
+    document.getElementById('files').innerHTML=own.map(function(x){ return '<div class="dl-item"><a href="produs.html?id='+x.id+'">'+esc(x.f.title)+'</a><span>trimis pe e-mail</span></div>' }).join(''); }
   var box=document.getElementById('orders');
   if(!orders.length){ box.innerHTML='<p style="color:var(--muted);font-size:.9rem">Nu ai comenzi înregistrate încă. <a href="produse.html" style="color:var(--violet);font-weight:700">Vezi catalogul</a>.</p>'; return }
   box.innerHTML=orders.slice(0,10).map(function(o){ var d=new Date(o.date);
     return '<details style="border:1.5px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin-bottom:.6rem"><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:1rem;font-weight:700;font-size:.9rem;list-style:none"><span>'+o.no+' <small style="color:var(--muted);font-weight:600">· '+d.toLocaleDateString('ro-RO')+'</small></span><span style="color:var(--violet)">'+o.total+'</span></summary>'
       +'<ul style="margin-top:.6rem;display:grid;gap:.3rem">'+o.items.map(function(i){ var f=Caleido.fileFor(i.id);
           return '<li style="font-size:.86rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><a href="produs.html?id='+i.id+'">'+esc(i.title)+'</a><span style="white-space:nowrap">'+i.qty+' × '+i.price+' LEI'
-            +(f?' · <a href="'+esc(f.full)+'" target="_blank" rel="noopener" style="color:var(--violet);font-weight:700">Vezi</a> · <a href="'+esc(f.full)+'" download style="color:var(--violet);font-weight:700">Descarcă</a>':'')+'</span></li>' }).join('')+'</ul>'
+            +'</span></li>' }).join('')+'</ul>'
       +'<p style="font-size:.8rem;color:var(--muted);margin-top:.6rem">Linkurile de descărcare au fost trimise la '+esc(o.email)+' (demo).</p></details>' }).join('');
 })();
 </script></body>
