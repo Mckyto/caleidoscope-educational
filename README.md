@@ -22,10 +22,10 @@ Nu există dependențe externe. Workflow-ul `.github/workflows/build.yml` regene
 ## Funcționalități
 
 - Catalog cu filtre (categorie, limbă, nivel, format, preț), sortare, căutare fără diacritice și filtre sincronizate în URL (partajabile).
-- Coș în `localStorage` cu cantități, cupoane (`BUNVENIT10`, `SCOALA15`, `STUDENT20`), validare formular și confirmare comandă cu instrucțiuni de plată manuală prin Aircash (0792255103); livrare pe e-mail după confirmarea plății.
+- Coș în `localStorage` cu cantități, cupoane (`BUNVENIT10`, `SCOALA15`, `STUDENT20`), validare formular și confirmare comandă; detaliile de plată se confirmă pe e-mail după plasarea comenzii, livrare pe e-mail după confirmarea plății.
 - Favorite (♥) + „vizualizate recent”.
 - Pagină de produs randată pe client din `?id=`, cu descriere, specificații, produse similare, JSON-LD `Product`.
-- **Fișiere reale protejate** (schițele ilustrate, produsele cu `img=`): pe site se încarcă doar o previzualizare blurată (`uploads/preview/…`) cu lacăt. Fișierul complet **nu se publică în repo/site** — se păstrează în afara repo-ului și se trimite manual pe e-mail după confirmarea plății Aircash.
+- **Fișiere reale protejate** (schițele ilustrate, produsele cu `img=`): pe site se încarcă doar o previzualizare blurată (`uploads/preview/…`) cu lacăt. Fișierul complet **nu se publică în repo/site** — se păstrează în afara repo-ului și se trimite manual pe e-mail după confirmarea plății.
 - SEO: canonical, Open Graph, JSON-LD (`WebSite`, `FAQPage`), `sitemap.xml`, `robots.txt`, pagină `404.html`.
 
 ## Adăugarea unui produs
@@ -41,7 +41,7 @@ Adaugă un `dict(...)` în `PRODUCTS` din `kit.py` (id unic), opțional o descri
    ```
 3. În `PRODUCTS` setează `img="uploads/schita-x.jpg"` și `preview="uploads/preview/schita-x.jpg"` (dacă lipsește `preview`, se folosește implicit `uploads/preview/<același nume>`), apoi rulează `python3 generate.py`.
 
-> Site-ul este static (GitHub Pages): protecția reală vine din faptul că fișierul complet nu e publicat nicăieri — doar previzualizarea blurată. Livrarea se face manual, pe e-mail, după confirmarea plății Aircash.
+> Site-ul este static (GitHub Pages): protecția reală vine din faptul că fișierul complet nu e publicat nicăieri — doar previzualizarea blurată. Livrarea se face manual, pe e-mail, după confirmarea plății.
 
 ## Panou de administrare (admin.html)
 

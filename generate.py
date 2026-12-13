@@ -25,11 +25,11 @@ GRADIENTS_JSON = json.dumps(GRADIENTS)
 # Cupoane acceptate la checkout (cod -> procent reducere). Validate pe client (site static).
 COUPONS = {"BUNVENIT10": 10, "SCOALA15": 15, "STUDENT20": 20}
 
-# --- Plată manuală prin Aircash (fără procesator de plăți, fără PFA) ------------------------
-# Flux: clientul plasează comanda -> primește instrucțiunile de plată (numărul Aircash + suma exactă
-#       + numărul comenzii de trecut în descriere) -> fișierele se trimit manual pe e-mail după
-#       confirmarea plății. Fișierele complete NU sunt pe site/repo (doar previzualizări blurate).
-AIRCASH_PHONE = "0792255103"  # numărul Aircash confirmat de proprietar (plată manuală)
+# --- Plată confirmată manual pe e-mail (fără procesator de plăți, fără PFA) ------------------
+# Flux: clientul plasează comanda -> detaliile de plată se confirmă pe e-mail -> fișierele se
+#       trimit manual pe e-mail după confirmarea plății. Nicio metodă de plată nu e afișată pe
+#       site momentan (decizia proprietarului, 2026-12-13). Fișierele complete NU sunt pe
+#       site/repo (doar previzualizări blurate).
 ORDER_MAIL = ""  # TODO: e-mailul real de comenzi/contact — neconfirmat încă, nu afișa adrese false
 
 # Script JS partajat: construiește un card de produs din obiectul JSON (identic vizual cu product_card din kit.py)
@@ -87,14 +87,14 @@ def build_index():
     new = "".join(product_card(p) for p in sorted(PRODUCTS, key=lambda x: (x["badge"] != "Nou", -x["id"]))[:4])
 
     trust = [("bolt", "Acces rapid", "Găsești ușor ce ai nevoie"),
-             ("lock", "Plată manuală Aircash", "Confirmăm împreună înainte de livrare"),
+             ("lock", "Plată confirmată pe e-mail", "Detaliile de plată se confirmă după comandă"),
              ("truck", "Livrare pe e-mail", "Primești fișierele după confirmarea plății"),
              ("headset", "Suport clienți", "Suntem aici pentru tine"),
              ("checkc", "Previzualizare gratuită", "Vezi materialul înainte să cumperi")]
     trust_html = "".join('<div class="trust-item">%s<div><b>%s</b><small>%s</small></div></div>' % (svg(i, 24), t, s) for i, t, s in trust)
 
     steps = [("1. Cauți și alegi", "Filtrezi după materie, limbă, nivel sau format. Ai previzualizare gratuită înainte de cumpărare."),
-             ("2. Plătești prin Aircash", "Plasezi comanda și plătești manual prin Aircash, cu numărul comenzii în descriere."),
+             ("2. Confirmăm plata", "Plasezi comanda, iar detaliile de plată se confirmă pe e-mail."),
              ("3. Primești pe e-mail", "După confirmarea plății, îți trimitem fișierele pe e-mail.")]
     steps_html = "".join('<div class="step reveal"><div class="num">%d</div><h3>%s</h3><p>%s</p></div>' % (i + 1, t, d) for i, (t, d) in enumerate(steps))
 
@@ -362,7 +362,7 @@ def build_despre():
     vals = [("checkc", "Conținut clar", "Materiale structurate, cu exemple și barem, gata de folosit la învățare."),
             ("bolt", "Claritate", "Explicăm simplu: structură, pași, exemple, barem. Fiecare material are cuprins și extras gratuit."),
             ("heart", "Utilizare corectă", "Resursele sunt pentru studiu individual. Încurajăm citarea corectă și nu oferim lucrări gata de predat."),
-            ("lock", "Plată confirmată împreună", "Plată manuală prin Aircash; livrăm după confirmarea plății.")]
+            ("lock", "Plată confirmată împreună", "Detaliile de plată se confirmă pe e-mail; livrăm după confirmarea plății.")]
     tiles = "".join('<div class="tile reveal"><span class="ico" style="background:linear-gradient(135deg,#6D28D9,#0EA5A4)">%s</span><h3>%s</h3><p>%s</p></div>' % (svg(i, 22), t, d) for i, t, d in vals)
     body = page_head("Despre Caleidoscope Educational", "Despre noi",
                      "Un proiect construit pentru elevi, studenți, părinți și profesori care au nevoie de materiale clare, corecte și gata de folosit.") + """
@@ -433,10 +433,10 @@ def build_blog():
 
 # ------------------------------------------------------------------ CONTACT
 def build_contact():
-    faqs = [("Cum primesc resursa după plată?", "După ce confirmăm plata prin Aircash, îți trimitem fișierele pe e-mail."),
+    faqs = [("Cum primesc resursa după plată?", "După ce confirmăm plata, îți trimitem fișierele pe e-mail."),
             ("Pot folosi materialele la clasă?", "Da, pentru uz personal și didactic direct, la o singură clasă. Pentru multiplicare la nivel de școală sau pentru platforme, scrie-ne pentru o licență extinsă."),
             ("Oferiți lucrări de licență gata făcute?", "Nu. Oferim ghiduri, structuri, bibliografii, metodologie și idei de teme – instrumente care te ajută să scrii tu lucrarea. Livrarea unei lucrări gata de predat contravine regulamentelor universitare."),
-            ("Cum plătesc?", "Manual, prin Aircash, la numărul afișat la finalizarea comenzii, cu numărul comenzii în descriere. Livrăm fișierele pe e-mail după confirmarea plății."),
+            ("Cum plătesc?", "Detaliile de plată se confirmă pe e-mail după plasarea comenzii. Livrăm fișierele pe e-mail după confirmarea plății."),
             ("Pot returna un produs digital?", "Conform OUG 34/2014, produsele digitale descărcate nu pot fi returnate după descărcare. Dacă materialul nu corespunde descrierii, îl înlocuim sau returnăm contravaloarea integral.")]
     faq_html = "".join('<details><summary>%s</summary><p>%s</p></details>' % (q, a) for q, a in faqs)
     faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -458,7 +458,7 @@ def build_contact():
   </div>
   <div>
     <div class="info-list">
-      <div class="info-item"><span class="ico">__PHONE__</span><div><b>Plată Aircash</b><span>0792255103</span></div></div>
+      <div class="info-item"><span class="ico">__PHONE__</span><div><b>Plată</b><span>Detaliile se confirmă pe e-mail</span></div></div>
       <div class="info-item"><span class="ico">__CLOCK__</span><div><b>Program suport</b><span>Luni–Vineri, 09:00 – 18:00</span></div></div>
       <div class="info-item"><span class="ico">__PIN__</span><div><b>Sediu</b><span>București, România</span></div></div>
     </div>
@@ -490,7 +490,7 @@ def build_contact():
     if(!ok) return;
     /* Site static: deschidem clientul de e-mail pre-completat. Înlocuiește cu un endpoint (Formspree etc.) când există backend. */
     var d=new FormData(f), body='Nume: '+d.get('name')+'\\nE-mail: '+d.get('email')+'\\n\\n'+d.get('message');
-    Caleido.toast('Formularul de contact va fi activat în curând. Pentru comenzi, plata se face prin Aircash la 0792255103.'); f.reset();
+    Caleido.toast('Formularul de contact va fi activat în curând.'); f.reset();
   });
 })();
 </script>"""
@@ -526,9 +526,9 @@ def build_checkout():
         </div>
         <h4 style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:.4rem 0 .5rem">Metodă de plată</h4>
         <div class="pay-opts">
-          <label><input type="radio" name="pay" value="aircash" checked><span>__BOLT__ Aircash (plată manuală la 0792255103)</span></label>
+          <label><input type="radio" name="pay" value="confirmare-email" checked><span>__BOLT__ Detaliile de plată se confirmă pe e-mail după plasarea comenzii</span></label>
         </div>
-        <p style="font-size:.82rem;color:var(--muted);margin-top:.55rem;line-height:1.5">După plasarea comenzii primești instrucțiunile de plată Aircash: numărul, suma exactă și numărul comenzii de scris în descriere. Fișierele ajung pe e-mail după confirmarea plății.</p>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:.55rem;line-height:1.5">După plasarea comenzii, detaliile de plată se confirmă pe e-mail. Fișierele ajung pe e-mail după confirmarea plății.</p>
         <label class="consent"><input type="checkbox" id="o_terms" required> Am citit și sunt de acord cu <a href="termeni.html" style="text-decoration:underline">termenii și condițiile</a> și sunt de acord ca livrarea conținutului digital să înceapă imediat, pierzând dreptul de retragere.</label>
       </form>
     </div>
@@ -544,9 +544,9 @@ def build_checkout():
     </div>
     <div class="coupon"><input id="coupon" placeholder="Cod de reducere" aria-label="Cod de reducere"><button class="btn btn-ghost btn-sm" id="applyCoupon">Aplică</button></div>
     <button class="btn btn-primary" id="placeOrder" style="width:100%;justify-content:center;padding:.9rem">__LOCK__ Plasează comanda</button>
-    <p style="font-size:.78rem;color:var(--muted);margin-top:.8rem;text-align:center">Plată manuală prin Aircash · Fișierele ajung pe e-mail după confirmare</p>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:.8rem;text-align:center">Detaliile de plată se confirmă pe e-mail · Fișierele ajung pe e-mail după confirmare</p>
     <div style="display:flex;gap:.4rem;justify-content:center;margin-top:.6rem;flex-wrap:wrap">
-      <span class="level-pill">Aircash</span><span class="level-pill">RON</span>
+      <span class="level-pill">RON</span>
     </div>
   </aside>
 </div>
@@ -555,7 +555,7 @@ def build_checkout():
     js = """
 <script>
 (function(){
-  var COUPONS=%s, DATA=%s, AIRCASH_PHONE=%s, ORDER_MAIL=%s;
+  var COUPONS=%s, DATA=%s, ORDER_MAIL=%s;
   var box=document.getElementById('cartItems'), billing=document.getElementById('billing'), grid=document.getElementById('checkoutGrid');
   var coupon=(function(){ try{ return JSON.parse(sessionStorage.getItem('caleido_coupon')) }catch(e){ return null } })();
   var money=function(n){ return (Math.round(n*100)/100).toLocaleString('ro-RO')+' LEI' };
@@ -604,23 +604,22 @@ def build_checkout():
     if(!document.getElementById('o_terms').checked){ Caleido.toast('Te rugăm să accepți termenii și condițiile.'); return }
     var no='CE-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*900000)+100000);
     var total=document.getElementById('sumTotal').textContent, mail=document.getElementById('o_mail').value;
-    var payEl=document.querySelector('input[name=pay]:checked'), pay=payEl?payEl.value:'aircash';
+    var payEl=document.querySelector('input[name=pay]:checked'), pay=payEl?payEl.value:'confirmare-email';
     var orders=(function(){ try{ return JSON.parse(localStorage.getItem('caleido_orders'))||[] }catch(e){ return [] } })();
     orders.unshift({no:no,date:new Date().toISOString(),items:cart,total:total,email:mail,pay:pay,paid:false,coupon:coupon||null}); localStorage.setItem('caleido_orders',JSON.stringify(orders));
     Caleido.setCart([]); sessionStorage.removeItem('caleido_coupon');
-    /* Plată manuală prin Aircash la AIRCASH_PHONE, cu numărul comenzii în descriere. Fișierele NU se
+    /* Detaliile de plată se confirmă pe e-mail după plasarea comenzii. Fișierele NU se
        deblochează automat — se trimit manual pe e-mail după confirmarea plății. */
     var itemsTxt=cart.map(function(it){ return '- '+it.title+' x '+it.qty+' = '+money(it.price*it.qty) }).join('\\n');
-    var mailBody='Buna ziua,\\n\\nAm achitat comanda '+no+' in valoare de '+total+'.\\n\\nProduse:\\n'+itemsTxt+'\\n\\nNume: '+document.getElementById('o_name').value+'\\nE-mail: '+mail+'\\n\\nVa rog sa-mi trimiteti fisierele. Multumesc!';
-    var mailHref='mailto:'+ORDER_MAIL+'?subject='+encodeURIComponent('Confirmare plata '+no)+'&body='+encodeURIComponent(mailBody);
-    var confirmBtn=ORDER_MAIL?'<a class="btn btn-ghost" href="'+mailHref+'">Confirmă plata pe e-mail</a>':'';
+    var mailBody='Buna ziua,\\n\\nAm plasat comanda '+no+' in valoare de '+total+'.\\n\\nProduse:\\n'+itemsTxt+'\\n\\nNume: '+document.getElementById('o_name').value+'\\nE-mail: '+mail+'\\n\\nVa rog sa-mi confirmati detaliile de plata. Multumesc!';
+    var mailHref='mailto:'+ORDER_MAIL+'?subject='+encodeURIComponent('Comanda '+no)+'&body='+encodeURIComponent(mailBody);
+    var confirmBtn=ORDER_MAIL?'<a class="btn btn-ghost" href="'+mailHref+'">Trimite comanda pe e-mail</a>':'';
     grid.innerHTML='<div class="success" style="grid-column:1/-1"><div class="ok"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>'
-      +'<h2>Comanda '+no+' a fost înregistrată!</h2><p>Mai ai un singur pas: achită <b style="font-size:1.15rem">'+total+'</b> prin Aircash. După confirmarea plății primești fișierele pe <b>'+esc(mail)+'</b>.</p>'
-      +'<div class="tile" style="margin-top:1.4rem;text-align:left"><h3>__BOLT__ Cum plătești prin Aircash</h3>'
+      +'<h2>Comanda '+no+' a fost înregistrată!</h2><p>Detaliile de plată pentru <b style="font-size:1.15rem">'+total+'</b> se confirmă pe e-mail. După confirmarea plății primești fișierele pe <b>'+esc(mail)+'</b>.</p>'
+      +'<div class="tile" style="margin-top:1.4rem;text-align:left"><h3>__BOLT__ Ce urmează</h3>'
       +'<ol style="margin:.7rem 0 1.1rem;padding-left:1.25rem;line-height:1.8;color:var(--ink-2)">'
-      +'<li>Deschide aplicația Aircash și alege trimiterea de bani către numărul <b>'+esc(AIRCASH_PHONE)+'</b>.</li>'
-      +'<li>Trimite exact <b>'+total+'</b>.</li>'
-      +'<li>La descriere / mențiune scrie numărul comenzii: <b>'+no+'</b>.</li>'
+      +'<li>Îți confirmăm pe e-mail detaliile de plată pentru comanda <b>'+no+'</b>.</li>'
+      +'<li>Suma de achitat: <b>'+total+'</b>.</li>'
       +'<li>După confirmarea plății, fișierele ajung pe e-mailul tău.</li></ol>'
       +'<div style="display:flex;gap:.6rem;flex-wrap:wrap">'+confirmBtn+'</div></div>'
       +'<div style="display:flex;gap:.6rem;justify-content:center;margin-top:1.4rem;flex-wrap:wrap"><a class="btn btn-primary" href="cont.html">Vezi comanda în cont</a><a class="btn btn-ghost" href="produse.html">Continuă cumpărăturile</a></div></div>';
@@ -629,7 +628,7 @@ def build_checkout():
   window.addEventListener('cart:change',render); window.addEventListener('storage',render);
   render();
 })();
-</script>""" % (json.dumps(COUPONS), PRODUCTS_JSON, json.dumps(AIRCASH_PHONE, ensure_ascii=False),
+</script>""" % (json.dumps(COUPONS), PRODUCTS_JSON,
         json.dumps(ORDER_MAIL, ensure_ascii=False))
     js = js.replace("__BOLT__", svg("bolt", 18, 2.2).replace('<svg ', '<svg style="vertical-align:-3px;color:var(--violet)" '))
     write("checkout.html", head("Checkout — Caleidoscope Educational.ro", "Finalizare comandă: coș, cod de reducere, date de facturare.", "produse", page="checkout.html", noindex=True) + body + footer(js))
@@ -687,13 +686,13 @@ var DATA=%s, SITE='%s';
    +'<div><a href="produse.html?cat='+p.cat+'" class="eyebrow">'+esc(p.cattitle)+'</a>'
    +'<h1 style="font-size:1.75rem;font-weight:800;margin:.5rem 0 .6rem;line-height:1.2;letter-spacing:-.01em">'+esc(p.title)+'</h1>'
    +'<div class="price" style="font-size:2.1rem;margin:1rem 0 .3rem;display:flex;align-items:baseline;gap:.7rem">'+p.price+' LEI '+(p.old?'<small style="font-size:1rem;display:inline">'+p.old+' LEI</small>':'')+'</div>'
-   +'<div class="price-note">Preț în RON · plată Aircash · livrare pe e-mail după confirmare</div>'
+   +'<div class="price-note">Preț în RON · detaliile de plată se confirmă pe e-mail · livrare pe e-mail după confirmare</div>'
    +'<div id="cumpara" style="display:flex;gap:.6rem;margin:1.4rem 0;flex-wrap:wrap;align-items:center;scroll-margin-top:110px">'
    +'<div class="qty" style="height:46px"><button id="qm" aria-label="Scade">−</button><span id="qv">1</span><button id="qp" aria-label="Crește">+</button></div>'
    +'<button class="btn btn-primary" id="addBig" style="padding:.85rem 1.5rem">'+ico('cart',18)+' Adaugă în coș</button>'
    +'<button class="btn btn-ghost wish" id="wishBig" data-id="'+p.id+'" style="position:static;width:auto;height:auto;border-radius:999px;background:#fff">'+ico('heart',18)+' <span>'+(wished?'La favorite':'Favorite')+'</span></button></div>'
    +'<div class="tile"><h3>Descriere</h3><p style="margin-top:.5rem;color:var(--ink-2)">'+esc(p.desc)+'</p>'
-   +'<p style="margin-top:.7rem;color:var(--muted);font-size:.9rem">Plata se face manual prin Aircash; după confirmare, primești fișierele pe e-mail.</p></div>'
+   +'<p style="margin-top:.7rem;color:var(--muted);font-size:.9rem">Detaliile de plată se confirmă pe e-mail după plasarea comenzii; după confirmarea plății, primești fișierele pe e-mail.</p></div>'
    +'<div class="faq" style="margin-top:1.2rem"><details open><summary>Cum folosesc materialul?</summary><p>Îl descarci, îl poți tipări sau folosi pe tabletă/laptop. Este optimizat pentru print A4.</p></details>'
    +'<details><summary>Pot folosi materialul la clasă?</summary><p>Da, la nivelul unei clase. Pentru școli oferim licențe extinse — vezi pagina de contact.</p></details>'
    +'<details><summary>Lucrările sunt gata de predat?</summary><p>Nu. Oferim ghiduri, structuri și instrumente de lucru, nu lucrări redactate integral.</p></details></div>'
@@ -775,7 +774,7 @@ def build_termeni():
   <h3>1.1 Comanda și plata</h3>
   <ul>
     <li>__C__ <span>Prețurile sunt exprimate în RON.</span></li>
-    <li>__C__ <span>Plata se face manual, prin Aircash, la numărul afișat la finalizarea comenzii, cu numărul comenzii în descriere.</span></li>
+    <li>__C__ <span>Detaliile de plată se confirmă pe e-mail după plasarea comenzii.</span></li>
     <li>__C__ <span>Livrarea este electronică: fișierele se trimit pe e-mail după confirmarea plății.</span></li>
   </ul>
   <h3>1.2 Licență de utilizare</h3>

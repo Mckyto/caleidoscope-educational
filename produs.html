@@ -457,7 +457,7 @@ section{padding:4rem 0}
       <div>
         <h4>Suport clienți</h4>
         <ul>
-          <li>Plată manuală prin Aircash: 0792255103</li>
+          <li>Detaliile de plată se confirmă pe e-mail</li>
           <li>Livrare pe e-mail după confirmarea plății</li>
         </ul>
       </div>
@@ -507,7 +507,7 @@ section{padding:4rem 0}
   }
 
   /* --- produse cumpărate: derivate din comenzile salvate pe acest dispozitiv (caleido_orders) ---
-     Plata este manuală (Aircash): checkout-ul salvează comenzile cu paid:false și deblocarea
+     Plata se confirmă manual pe e-mail: checkout-ul salvează comenzile cu paid:false și deblocarea
      automată este oprită — contează doar comenzile marcate manual cu paid:true (din consola de
      administrare/browser, după ce banii au ajuns efectiv). Fișierele se trimit oricum pe e-mail. */
   var OKEY='caleido_orders', FILES={"35": {"preview": "uploads/preview/schita-o-scrisoare-pierduta.jpg", "title": "Schiță ilustrată: „O scrisoare pierdută” de I.L. Caragiale – analiză completă", "ext": "JPG"}, "36": {"preview": "uploads/preview/schita-plumb.jpg", "title": "Schiță ilustrată: „Plumb” de George Bacovia – analiză completă", "ext": "JPG"}};
@@ -637,13 +637,13 @@ function cardHTML(x){
    +'<div><a href="produse.html?cat='+p.cat+'" class="eyebrow">'+esc(p.cattitle)+'</a>'
    +'<h1 style="font-size:1.75rem;font-weight:800;margin:.5rem 0 .6rem;line-height:1.2;letter-spacing:-.01em">'+esc(p.title)+'</h1>'
    +'<div class="price" style="font-size:2.1rem;margin:1rem 0 .3rem;display:flex;align-items:baseline;gap:.7rem">'+p.price+' LEI '+(p.old?'<small style="font-size:1rem;display:inline">'+p.old+' LEI</small>':'')+'</div>'
-   +'<div class="price-note">Preț în RON · plată Aircash · livrare pe e-mail după confirmare</div>'
+   +'<div class="price-note">Preț în RON · detaliile de plată se confirmă pe e-mail · livrare pe e-mail după confirmare</div>'
    +'<div id="cumpara" style="display:flex;gap:.6rem;margin:1.4rem 0;flex-wrap:wrap;align-items:center;scroll-margin-top:110px">'
    +'<div class="qty" style="height:46px"><button id="qm" aria-label="Scade">−</button><span id="qv">1</span><button id="qp" aria-label="Crește">+</button></div>'
    +'<button class="btn btn-primary" id="addBig" style="padding:.85rem 1.5rem">'+ico('cart',18)+' Adaugă în coș</button>'
    +'<button class="btn btn-ghost wish" id="wishBig" data-id="'+p.id+'" style="position:static;width:auto;height:auto;border-radius:999px;background:#fff">'+ico('heart',18)+' <span>'+(wished?'La favorite':'Favorite')+'</span></button></div>'
    +'<div class="tile"><h3>Descriere</h3><p style="margin-top:.5rem;color:var(--ink-2)">'+esc(p.desc)+'</p>'
-   +'<p style="margin-top:.7rem;color:var(--muted);font-size:.9rem">Plata se face manual prin Aircash; după confirmare, primești fișierele pe e-mail.</p></div>'
+   +'<p style="margin-top:.7rem;color:var(--muted);font-size:.9rem">Detaliile de plată se confirmă pe e-mail după plasarea comenzii; după confirmarea plății, primești fișierele pe e-mail.</p></div>'
    +'<div class="faq" style="margin-top:1.2rem"><details open><summary>Cum folosesc materialul?</summary><p>Îl descarci, îl poți tipări sau folosi pe tabletă/laptop. Este optimizat pentru print A4.</p></details>'
    +'<details><summary>Pot folosi materialul la clasă?</summary><p>Da, la nivelul unei clase. Pentru școli oferim licențe extinse — vezi pagina de contact.</p></details>'
    +'<details><summary>Lucrările sunt gata de predat?</summary><p>Nu. Oferim ghiduri, structuri și instrumente de lucru, nu lucrări redactate integral.</p></details></div>'

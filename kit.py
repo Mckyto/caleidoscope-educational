@@ -616,7 +616,7 @@ def file_info(p):
     """Doar previzualizarea blurată (`preview`) a unui produs cu fișier real.
 
     Fișierul complet NU se publică pe site (nici în repo, nici în JS): se păstrează în afara
-    repo-ului și se trimite manual pe e-mail după confirmarea plății Aircash.
+    repo-ului și se trimite manual pe e-mail după confirmarea plății.
     Returnează None pentru produsele fără fișier real.
     """
     img = p.get("img", "")
@@ -747,7 +747,7 @@ FOOTER = """
       <div>
         <h4>Suport clienți</h4>
         <ul>
-          <li>Plată manuală prin Aircash: 0792255103</li>
+          <li>Detaliile de plată se confirmă pe e-mail</li>
           <li>Livrare pe e-mail după confirmarea plății</li>
         </ul>
       </div>
@@ -797,7 +797,7 @@ FOOTER = """
   }
 
   /* --- produse cumpărate: derivate din comenzile salvate pe acest dispozitiv (caleido_orders) ---
-     Plata este manuală (Aircash): checkout-ul salvează comenzile cu paid:false și deblocarea
+     Plata se confirmă manual pe e-mail: checkout-ul salvează comenzile cu paid:false și deblocarea
      automată este oprită — contează doar comenzile marcate manual cu paid:true (din consola de
      administrare/browser, după ce banii au ajuns efectiv). Fișierele se trimit oricum pe e-mail. */
   var OKEY='caleido_orders', FILES=__FILES__;
