@@ -42,7 +42,7 @@ function ico(n,size){ var P={file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2
 /* Produs cu fișier real (x.preview): se randează BLURAT (doar previzualizarea), cu lacăt; fișierul complet nu e pe site
    îl deblochează — imagine clară, zoom și buton „Descarcă” în locul lui „Adaugă” — după ce apare într-o comandă. */
 function cardHTML(x){
-  var locked = x.preview_kind==='schita';
+  var locked = false; /* preview clar cu watermark pentru toate */
   var photo = x.preview? '<a class="photo-link" href="produs.html?id='+x.id+'" title="'+(locked?'Previzualizare blurată':'Previzualizare')+'"><img class="photo" src="'+esc(x.preview)+'" alt="Previzualizare: '+esc(x.title)+'" data-alt="'+esc(x.title)+'" loading="lazy" decoding="async" width="200" height="300" draggable="false"></a>'
     +(locked?'<span class="lock">'+ico('lock',13)+' Se deblochează după cumpărare</span>':'')+'<span class="owned-tag">'+ico('check',12)+' Achiziționat</span>':'';
   return '<article class="card reveal" data-id="'+x.id+'"><div class="cover'+(x.preview?' has-img'+(locked?' locked':'')+'" data-id="'+x.id+'"':'"')+' style="background:'+(G[x.icon]||G.file)+'">'
@@ -674,7 +674,7 @@ var DATA=%s, SITE='%s';
   /* Fișier real (schiță): blurat + lacăt până la cumpărare; Caleido.applyLocks() (din Caleido.paint) arată imaginea
      clară, linkul de zoom și butoanele de descărcare de îndată ce produsul apare într-o comandă. */
   var f=Caleido.fileFor(p.id);
-  var locked = !!(f && f.kind==='schita');
+  var locked = false;
   box.innerHTML=
    '<div class="grid-2" style="align-items:start;gap:2.4rem">'
    +'<div><div class="cover'+(f?' has-img'+(locked?' locked':'')+'" data-id="'+p.id+'"':'"')+' style="height:340px;border-radius:22px;background:'+(G[p.icon]||G.file)+'">'
@@ -686,7 +686,7 @@ var DATA=%s, SITE='%s';
    +(locked?'<div class="unlock-note" data-locked-only="'+p.id+'">'+ico('lock',18)+'<span><b>Conținut protejat.</b> Schița este afișată blurat. Imediat după cumpărare o poți vedea clar, în mărime completă (A3), și o poți descărca de aici sau din <a href="cont.html">contul tău</a>.</span></div>':'')
    +'<div class="spec"><div><b>Format</b>'+esc(p.fmt)+'</div><div><b>Dimensiune</b>'+esc(p.pages)+'</div><div><b>Nivel</b>'+esc(p.level)+'</div><div><b>Limbă</b>'+esc(p.lang)+'</div></div>'
    +'<div class="tile" style="margin-top:1rem"><h3>Ce primești</h3><ul class="desc-list"><li>Fișier '+esc(p.fmt)+' — '+esc(p.pages)+', optimizat pentru print A4</li>'
-   +(locked?'<li>Previzualizare blurată gratuită; schița completă se trimite pe e-mail după confirmarea plății</li>':(f?'<li>Previzualizare gratuită a primei pagini de conținut; fișierul complet se trimite pe e-mail după confirmarea plății</li>':'<li>Extras gratuit (3 pagini) înainte de cumpărare</li>'))
+   +(locked?'<li>Previzualizare blurată gratuită; schița completă se trimite pe e-mail după confirmarea plății</li>':(f?'<li>Previzualizare clară, cu watermark, a primei pagini de conținut; fișierul complet se trimite pe e-mail după confirmarea plății</li>':'<li>Extras gratuit (3 pagini) înainte de cumpărare</li>'))
    +'<li>Actualizări gratuite timp de 12 luni</li><li>Licență de utilizare personală / o clasă</li><li>Factură fiscală automată pe e-mail</li></ul></div></div>'
    +'<div><a href="produse.html?cat='+p.cat+'" class="eyebrow">'+esc(p.cattitle)+'</a>'
    +'<h1 style="font-size:1.75rem;font-weight:800;margin:.5rem 0 .6rem;line-height:1.2;letter-spacing:-.01em">'+esc(p.title)+'</h1>'

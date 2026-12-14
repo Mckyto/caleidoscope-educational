@@ -482,8 +482,8 @@ PRODUCTS = [
     dict(id=32, title="10 povești populare românești, vol. 2 (de citit cu voce tare)", cat="povesti-si-carti-de-lectura", lang="Română", level="3–8 ani", fmt="PDF", pages="16 pagini", price=35, old=0, badge="", icon="audio"),
     dict(id=33, title="Ghid APA 7: citare și bibliografie + 60 de exemple", cat="licenta-si-disertatie", lang="Română", level="Studenți", fmt="PDF", pages="11 pagini", price=39, old=0, badge="", icon="cap"),
     dict(id=34, title="Drept constituțional – sinteze", cat="literatura-de-specialitate", lang="Română", level="Studenți", fmt="PDF", pages="16 pagini", price=59, old=0, badge="", icon="shield"),
-    dict(id=35, title="Schiță ilustrată: „O scrisoare pierdută” de I.L. Caragiale – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="JPG", pages="1 fișă A3", price=19, old=0, badge="", icon="story", img="uploads/schita-o-scrisoare-pierduta.jpg", preview="uploads/preview/schita-o-scrisoare-pierduta.jpg"),
-    dict(id=36, title="Schiță ilustrată: „Plumb” de George Bacovia – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="JPG", pages="1 fișă A3", price=19, old=0, badge="", icon="book", img="uploads/schita-plumb.jpg", preview="uploads/preview/schita-plumb.jpg"),
+    dict(id=35, title="Schiță ilustrată: „O scrisoare pierdută” de I.L. Caragiale – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="JPG", pages="1 fișă A3", price=19, old=0, badge="", icon="story", img="uploads/schita-o-scrisoare-pierduta.jpg", preview="uploads/preview/schita-o-scrisoare-pierduta.svg"),
+    dict(id=36, title="Schiță ilustrată: „Plumb” de George Bacovia – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="JPG", pages="1 fișă A3", price=19, old=0, badge="", icon="book", img="uploads/schita-plumb.jpg", preview="uploads/preview/schita-plumb.svg"),
     dict(id=37, title="Rezumat „Enigma Otiliei” – G. Călinescu (structură + personaje)", cat="rezumate-si-eseuri", lang="Română", level="Liceu", fmt="PDF", pages="6 pagini", price=19, old=0, badge="", icon="file"),
     dict(id=38, title="Eseu: umorul ca critică a societății în „O scrisoare pierdută”", cat="rezumate-si-eseuri", lang="Română", level="Bac", fmt="PDF", pages="6 pagini", price=22, old=0, badge="", icon="file"),
     dict(id=39, title="Fișă de studiu: „Moara cu noroc” de Ioan Slavici – analiză completă", cat="schite-si-conspecte", lang="Română", level="Liceu", fmt="PDF", pages="5 pagini", price=19, old=0, badge="", icon="story"),
@@ -617,9 +617,9 @@ def file_info(p):
 
     Fișierul complet NU se publică pe site (nici în repo, nici în JS): se păstrează în afara
     repo-ului și se trimite manual pe e-mail după confirmarea plății.
-    - kind="schita": schiță ilustrată cu `img` — preview blurat + lacăt până la cumpărare.
+    - kind="schita": schiță ilustrată cu `img` — preview clar cu watermark; fișierul complet se trimite pe e-mail după plată.
     - kind="pdf": preview de pagină (uploads/preview/id-<id>-*.svg, imagine împachetată ca
-      SVG text) — lizibil sus, estompat jos, cu watermark; se afișează fără blur/lacăt.
+      SVG text) — clar, cu watermark diagonal; se afișează fără blur/lacăt.
     Returnează None pentru produsele fără preview.
     """
     img = p.get("img", "")
@@ -824,10 +824,10 @@ FOOTER = """
       var id=String(c.dataset.id), f=FILES[id]; if(!f) return;
       var ok=own.indexOf(id)>-1, img=c.querySelector('.photo'), a=c.querySelector('.photo-link');
       /* Blur + lacăt doar la schițele ilustrate; preview-ul de pagină PDF e deja estompat/watermark și rămâne lizibil. */
-      c.classList.toggle('owned',ok); c.classList.toggle('locked',!ok && f.kind==='schita');
+      c.classList.toggle('owned',ok); c.classList.toggle('locked',false);
       /* Fișierul complet nu e pe site: rămâne previzualizarea; livrarea se face pe e-mail. */
       if(img && img.getAttribute('src')!==f.preview){ img.setAttribute('src',f.preview) }
-      if(a){ a.href=a.dataset.lockedHref||('produs.html?id='+id); a.removeAttribute('target'); a.removeAttribute('rel'); a.title=ok?'Achiziționat — trimis pe e-mail':(f.kind==='schita'?'Previzualizare blurată':'Previzualizare') }
+      if(a){ a.href=a.dataset.lockedHref||('produs.html?id='+id); a.removeAttribute('target'); a.removeAttribute('rel'); a.title=ok?'Achiziționat — trimis pe e-mail':'Previzualizare' }
     });
     document.querySelectorAll('[data-owned-only]').forEach(function(el){ el.hidden=own.indexOf(String(el.dataset.ownedOnly))<0 });
     document.querySelectorAll('[data-locked-only]').forEach(function(el){ el.hidden=own.indexOf(String(el.dataset.lockedOnly))>-1 });
@@ -891,7 +891,7 @@ def product_card(p):
     f = file_info(p)
     title_attr = p["title"].replace('"', "&quot;")
     # Schiță ilustrată: preview BLURAT + lacăt până la cumpărare. Preview pagină PDF: lizibil, fără lacăt.
-    locked = bool(f) and f["kind"] == "schita"
+    locked = False  # preview clar cu watermark pentru toate produsele
     photo = (
         '<a class="photo-link" href="produs.html?id=%(id)d" title="%(ptitle)s">'
         '<img class="photo" src="%(preview)s" alt="Previzualizare: %(title)s" data-alt="%(title)s" '
