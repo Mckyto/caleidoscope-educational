@@ -31,7 +31,7 @@ COUPONS = {"BUNVENIT10": 10, "SCOALA15": 15, "STUDENT20": 20}
 #       trimit manual pe e-mail după confirmarea plății. Nicio metodă de plată nu e afișată pe
 #       site momentan (decizia proprietarului, 2026-12-13). Fișierele complete NU sunt pe
 #       site/repo (doar previzualizări blurate).
-ORDER_MAIL = ""  # TODO: e-mailul real de comenzi/contact — neconfirmat încă, nu afișa adrese false
+ORDER_MAIL = "caleidoscope.educational.comenzi@gmail.com"  # adresă dedicată de comenzi/contact, creată 2026-12-14
 
 # Script JS partajat: construiește un card de produs din obiectul JSON (identic vizual cu product_card din kit.py)
 CARD_JS = """
@@ -460,6 +460,7 @@ def build_contact():
   </div>
   <div>
     <div class="info-list">
+      <div class="info-item"><span class="ico">__MAIL__</span><div><b>E-mail comenzi și contact</b><span>caleidoscope.educational.comenzi@gmail.com</span></div></div>
       <div class="info-item"><span class="ico">__PHONE__</span><div><b>Plată</b><span>Detaliile se confirmă pe e-mail</span></div></div>
       <div class="info-item"><span class="ico">__CLOCK__</span><div><b>Program suport</b><span>Luni–Vineri, 09:00 – 18:00</span></div></div>
       <div class="info-item"><span class="ico">__PIN__</span><div><b>Sediu</b><span>București, România</span></div></div>
@@ -492,7 +493,8 @@ def build_contact():
     if(!ok) return;
     /* Site static: deschidem clientul de e-mail pre-completat. Înlocuiește cu un endpoint (Formspree etc.) când există backend. */
     var d=new FormData(f), body='Nume: '+d.get('name')+'\\nE-mail: '+d.get('email')+'\\n\\n'+d.get('message');
-    Caleido.toast('Formularul de contact va fi activat în curând.'); f.reset();
+    window.location.href='mailto:caleidoscope.educational.comenzi@gmail.com?subject='+encodeURIComponent(d.get('subject'))+'&body='+encodeURIComponent(body);
+    Caleido.toast('Se deschide e-mailul tău cu mesajul pre-completat.');
   });
 })();
 </script>"""
@@ -788,7 +790,7 @@ def build_termeni():
   <p>Conținutul resurselor, grafica, textele și înregistrările audio sunt protejate de Legea nr. 8/1996 privind dreptul de autor. Orice încălcare atrage răspunderea civilă și penală.</p>
 
   <h2 id="gdpr">2. Politica de confidențialitate (GDPR)</h2>
-  <p>Operator: [DENUMIRE OPERATOR], contact: [E-MAIL], telefon: [TELEFON].</p>
+  <p>Operator: [DENUMIRE OPERATOR], contact: caleidoscope.educational.comenzi@gmail.com, telefon: [TELEFON].</p>
   <ul>
     <li>__C__ <span><b>Date colectate:</b> nume, e-mail, telefon (opțional), adresa de facturare, istoricul comenzilor, date tehnice (IP, tip dispozitiv, cookie-uri).</span></li>
     <li>__C__ <span><b>Scopuri și temei:</b> executarea contractului (facturare, livrare), obligații legale fiscale, interes legitim (securitate, prevenirea fraudelor), consimțământ (newsletter, marketing).</span></li>
@@ -798,10 +800,10 @@ def build_termeni():
   </ul>
 
   <h2 id="retur">3. Politica de retur</h2>
-  <p>Conform OUG 34/2014, dreptul de retragere nu se aplică conținutului digital livrat prin descărcare atunci când clientul și-a dat acordul expres pentru descărcare înainte de expirarea termenului de 14 zile. Dacă resursa nu corespunde descrierii sau este deteriorată tehnic, o înlocuim sau returnăm integral contravaloarea, la solicitarea trimisă la [E-MAIL].</p>
+  <p>Conform OUG 34/2014, dreptul de retragere nu se aplică conținutului digital livrat prin descărcare atunci când clientul și-a dat acordul expres pentru descărcare înainte de expirarea termenului de 14 zile. Dacă resursa nu corespunde descrierii sau este deteriorată tehnic, o înlocuim sau returnăm integral contravaloarea, la solicitarea trimisă la caleidoscope.educational.comenzi@gmail.com.</p>
 
   <h2 id="litigii">4. Soluționarea litigiilor</h2>
-  <p>Poți apela la <b>SAL</b> (Soluționarea Alternativă a Litigiilor – ANPC) sau la platforma europeană <b>SOL/ODR</b>. Ne poți scrie oricând la [E-MAIL].</p>
+  <p>Poți apela la <b>SAL</b> (Soluționarea Alternativă a Litigiilor – ANPC) sau la platforma europeană <b>SOL/ODR</b>. Ne poți scrie oricând la caleidoscope.educational.comenzi@gmail.com.</p>
 
   <h2 id="cookies">5. Cookie-uri și stocare locală</h2>
   <p>Folosim stocare locală în browser (localStorage) strict necesară pentru funcționarea coșului, a listei de favorite și pentru reținerea preferinței tale privind cookie-urile. Cu acordul tău, putem folosi și cookie-uri de analiză și marketing. Îți poți schimba opțiunea oricând din setările browserului sau <a href="#" onclick="localStorage.removeItem('caleido_cookie');location.reload();return false" style="color:var(--violet);text-decoration:underline">reafișând bannerul de cookie-uri</a>.</p>
