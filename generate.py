@@ -18,6 +18,7 @@ CHECK = svg("check", 18, 2.4)
 PRODUCTS_JSON = json.dumps(
     [dict({k: p[k] for k in ("id", "title", "cat", "lang", "level", "fmt", "pages", "price", "old", "badge", "icon")},
           preview=(file_info(p) or {}).get("preview", ""),
+          preview_kind=(file_info(p) or {}).get("kind", ""),
           cattitle=cat_title(p["cat"]), desc=DESCRIPTIONS.get(p["id"], CAT_DESC)) for p in PRODUCTS],
     ensure_ascii=False)
 GRADIENTS_JSON = json.dumps(GRADIENTS)
@@ -41,9 +42,10 @@ function ico(n,size){ var P={file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2
 /* Produs cu fișier real (x.preview): se randează BLURAT (doar previzualizarea), cu lacăt; fișierul complet nu e pe site
    îl deblochează — imagine clară, zoom și buton „Descarcă” în locul lui „Adaugă” — după ce apare într-o comandă. */
 function cardHTML(x){
-  var photo = x.preview? '<a class="photo-link" href="produs.html?id='+x.id+'" title="Previzualizare blurată"><img class="photo" src="'+esc(x.preview)+'" alt="Previzualizare blurată: '+esc(x.title)+'" data-alt="'+esc(x.title)+'" loading="lazy" decoding="async" width="200" height="300" draggable="false"></a>'
-    +'<span class="lock">'+ico('lock',13)+' Se deblochează după cumpărare</span><span class="owned-tag">'+ico('check',12)+' Achiziționat</span>':'';
-  return '<article class="card reveal" data-id="'+x.id+'"><div class="cover'+(x.img?' has-img locked" data-id="'+x.id+'"':'"')+' style="background:'+(G[x.icon]||G.file)+'">'
+  var locked = x.preview_kind==='schita';
+  var photo = x.preview? '<a class="photo-link" href="produs.html?id='+x.id+'" title="'+(locked?'Previzualizare blurată':'Previzualizare')+'"><img class="photo" src="'+esc(x.preview)+'" alt="Previzualizare: '+esc(x.title)+'" data-alt="'+esc(x.title)+'" loading="lazy" decoding="async" width="200" height="300" draggable="false"></a>'
+    +(locked?'<span class="lock">'+ico('lock',13)+' Se deblochează după cumpărare</span>':'')+'<span class="owned-tag">'+ico('check',12)+' Achiziționat</span>':'';
+  return '<article class="card reveal" data-id="'+x.id+'"><div class="cover'+(x.preview?' has-img'+(locked?' locked':'')+'" data-id="'+x.id+'"':'"')+' style="background:'+(G[x.icon]||G.file)+'">'
    +photo
    +(x.badge?'<span class="tag">'+esc(x.badge)+'</span>':'')
    +'<button class="wish" data-id="'+x.id+'" aria-label="Favorite">'+ico('heart',16)+'</button>'
@@ -52,7 +54,7 @@ function cardHTML(x){
    +'<div class="meta"><span>'+ico('file',13)+' '+esc(x.pages)+'</span><span>'+ico('globe',13)+' '+esc(x.lang)+'</span><span class="level-pill">'+esc(x.level)+'</span></div>'
    +'</div>'
    +'<div class="card-foot"><div class="price">'+x.price+' LEI '+(x.old?'<small>'+x.old+' LEI</small>':'')+'<div class="price-note">livrare pe e-mail după confirmarea plății</div></div>'
-   +'<button class="add" data-id="'+x.id+'" data-title="'+esc(x.title)+'" data-price="'+x.price+'"'+(x.preview?' data-locked-only="'+x.id+'"':'')+'>'+ico('cart',15)+' Adaugă</button>'
+   +'<button class="add" data-id="'+x.id+'" data-title="'+esc(x.title)+'" data-price="'+x.price+'"'+(locked?' data-locked-only="'+x.id+'"':'')+'>'+ico('cart',15)+' Adaugă</button>'
    +'</div></article>';
 }
 """ % GRADIENTS_JSON
@@ -670,18 +672,19 @@ var DATA=%s, SITE='%s';
   /* Fișier real (schiță): blurat + lacăt până la cumpărare; Caleido.applyLocks() (din Caleido.paint) arată imaginea
      clară, linkul de zoom și butoanele de descărcare de îndată ce produsul apare într-o comandă. */
   var f=Caleido.fileFor(p.id);
+  var locked = !!(f && f.kind==='schita');
   box.innerHTML=
    '<div class="grid-2" style="align-items:start;gap:2.4rem">'
-   +'<div><div class="cover'+(f?' has-img locked" data-id="'+p.id+'"':'"')+' style="height:340px;border-radius:22px;background:'+(G[p.icon]||G.file)+'">'
-   +(f?'<a class="photo-link" href="#cumpara" data-locked-href="#cumpara" title="Previzualizare blurată"><img class="photo" src="'+esc(f.preview)+'" alt="Previzualizare blurată: '+esc(p.title)+'" data-alt="'+esc(p.title)+'" decoding="async" width="200" height="300" draggable="false"></a>'
-      +'<span class="lock lg">'+ico('lock',24)+'<span>Previzualizare blurată</span><small>Schița completă se trimite pe e-mail după plată</small></span>'
+   +'<div><div class="cover'+(f?' has-img'+(locked?' locked':'')+'" data-id="'+p.id+'"':'"')+' style="height:340px;border-radius:22px;background:'+(G[p.icon]||G.file)+'">'
+   +(f?'<a class="photo-link" href="#cumpara" data-locked-href="#cumpara" title="'+(locked?'Previzualizare blurată':'Previzualizare')+'"><img class="photo" src="'+esc(f.preview)+'" alt="Previzualizare: '+esc(p.title)+'" data-alt="'+esc(p.title)+'" decoding="async" width="200" height="300" draggable="false"></a>'
+      +(locked?'<span class="lock lg">'+ico('lock',24)+'<span>Previzualizare blurată</span><small>Schița completă se trimite pe e-mail după plată</small></span>':'')
       +'<span class="owned-tag" style="top:1rem">'+ico('check',12)+' Achiziționat</span>':'')
    +(p.badge?'<span class="tag" style="top:1rem;left:1rem">'+esc(p.badge)+'</span>':'')+(disc?'<span class="tag" style="top:1rem;right:1rem;left:auto;background:var(--pink);color:#fff">-'+disc+'%%</span>':'')
    +'<span class="fmt" style="bottom:1rem;right:1rem">'+esc(p.fmt)+'</span>'+(f?'':'<span class="cico" style="width:96px;height:96px">'+ico(p.icon,46)+'</span>')+'</div>'
-   +(f?'<div class="unlock-note" data-locked-only="'+p.id+'">'+ico('lock',18)+'<span><b>Conținut protejat.</b> Schița este afișată blurat. Imediat după cumpărare o poți vedea clar, în mărime completă (A3), și o poți descărca de aici sau din <a href="cont.html">contul tău</a>.</span></div>':'')
+   +(locked?'<div class="unlock-note" data-locked-only="'+p.id+'">'+ico('lock',18)+'<span><b>Conținut protejat.</b> Schița este afișată blurat. Imediat după cumpărare o poți vedea clar, în mărime completă (A3), și o poți descărca de aici sau din <a href="cont.html">contul tău</a>.</span></div>':'')
    +'<div class="spec"><div><b>Format</b>'+esc(p.fmt)+'</div><div><b>Dimensiune</b>'+esc(p.pages)+'</div><div><b>Nivel</b>'+esc(p.level)+'</div><div><b>Limbă</b>'+esc(p.lang)+'</div></div>'
    +'<div class="tile" style="margin-top:1rem"><h3>Ce primești</h3><ul class="desc-list"><li>Fișier '+esc(p.fmt)+' — '+esc(p.pages)+', optimizat pentru print A4</li>'
-   +(f?'<li>Previzualizare blurată gratuită; schița completă se trimite pe e-mail după confirmarea plății</li>':'<li>Extras gratuit (3 pagini) înainte de cumpărare</li>')
+   +(locked?'<li>Previzualizare blurată gratuită; schița completă se trimite pe e-mail după confirmarea plății</li>':(f?'<li>Previzualizare gratuită a primei pagini de conținut; fișierul complet se trimite pe e-mail după confirmarea plății</li>':'<li>Extras gratuit (3 pagini) înainte de cumpărare</li>'))
    +'<li>Actualizări gratuite timp de 12 luni</li><li>Licență de utilizare personală / o clasă</li><li>Factură fiscală automată pe e-mail</li></ul></div></div>'
    +'<div><a href="produse.html?cat='+p.cat+'" class="eyebrow">'+esc(p.cattitle)+'</a>'
    +'<h1 style="font-size:1.75rem;font-weight:800;margin:.5rem 0 .6rem;line-height:1.2;letter-spacing:-.01em">'+esc(p.title)+'</h1>'

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Kit comun pentru site-ul Caleidoscope Educational.ro (CSS, iconite, date, header/footer)."""
 
+import glob
 import json
 
 CSS = r"""
@@ -612,21 +613,27 @@ SITE_URL = "https://mckyto.github.io/caleidoscope-educational/"
 
 
 def file_info(p):
-    """Doar previzualizarea blurată (`preview`) a unui produs cu fișier real.
+    """Doar previzualizarea (`preview`) a unui produs cu fișier real.
 
     Fișierul complet NU se publică pe site (nici în repo, nici în JS): se păstrează în afara
     repo-ului și se trimite manual pe e-mail după confirmarea plății.
-    Returnează None pentru produsele fără fișier real.
+    - kind="schita": schiță ilustrată cu `img` — preview blurat + lacăt până la cumpărare.
+    - kind="pdf": preview de pagină (uploads/preview/id-<id>-*.svg, imagine împachetată ca
+      SVG text) — lizibil sus, estompat jos, cu watermark; se afișează fără blur/lacăt.
+    Returnează None pentru produsele fără preview.
     """
     img = p.get("img", "")
-    if not img:
-        return None
-    preview = p.get("preview") or ("uploads/preview/" + img.rsplit("/", 1)[-1])
-    return {"preview": preview, "title": p["title"], "ext": img.rsplit(".", 1)[-1].upper()}
+    if img:
+        preview = p.get("preview") or ("uploads/preview/" + img.rsplit("/", 1)[-1])
+        return {"preview": preview, "title": p["title"], "ext": img.rsplit(".", 1)[-1].upper(), "kind": "schita"}
+    found = sorted(glob.glob("uploads/preview/id-%02d-*.svg" % p["id"]))
+    if found:
+        return {"preview": found[0], "title": p["title"], "ext": p.get("fmt", "PDF"), "kind": "pdf"}
+    return None
 
 
-# id -> {preview, title, ext} (fără fișierul complet); injectat în JS-ul comun (footer) ca `FILES`
-FILES = {str(p["id"]): file_info(p) for p in PRODUCTS if p.get("img")}
+# id -> {preview, title, ext, kind} (fără fișierul complet); injectat în JS-ul comun (footer) ca `FILES`
+FILES = {str(p["id"]): fi for p in PRODUCTS for fi in [file_info(p)] if fi}
 
 def head(title, desc, active, page=None, noindex=False):
     """Generează <head> + header. `page` = numele fișierului (pentru canonical/OG)."""
@@ -816,10 +823,11 @@ FOOTER = """
     document.querySelectorAll('.cover[data-id]').forEach(function(c){
       var id=String(c.dataset.id), f=FILES[id]; if(!f) return;
       var ok=own.indexOf(id)>-1, img=c.querySelector('.photo'), a=c.querySelector('.photo-link');
-      c.classList.toggle('owned',ok); c.classList.toggle('locked',!ok);
-      /* Fișierul complet nu e pe site: rămâne previzualizarea blurată; livrarea se face pe e-mail. */
+      /* Blur + lacăt doar la schițele ilustrate; preview-ul de pagină PDF e deja estompat/watermark și rămâne lizibil. */
+      c.classList.toggle('owned',ok); c.classList.toggle('locked',!ok && f.kind==='schita');
+      /* Fișierul complet nu e pe site: rămâne previzualizarea; livrarea se face pe e-mail. */
       if(img && img.getAttribute('src')!==f.preview){ img.setAttribute('src',f.preview) }
-      if(a){ a.href=a.dataset.lockedHref||('produs.html?id='+id); a.removeAttribute('target'); a.removeAttribute('rel'); a.title=ok?'Achiziționat — trimis pe e-mail':'Previzualizare blurată' }
+      if(a){ a.href=a.dataset.lockedHref||('produs.html?id='+id); a.removeAttribute('target'); a.removeAttribute('rel'); a.title=ok?'Achiziționat — trimis pe e-mail':(f.kind==='schita'?'Previzualizare blurată':'Previzualizare') }
     });
     document.querySelectorAll('[data-owned-only]').forEach(function(el){ el.hidden=own.indexOf(String(el.dataset.ownedOnly))<0 });
     document.querySelectorAll('[data-locked-only]').forEach(function(el){ el.hidden=own.indexOf(String(el.dataset.lockedOnly))>-1 });
@@ -882,15 +890,17 @@ def product_card(p):
     badge = '<span class="tag">%s</span>' % p["badge"] if p.get("badge") else ''
     f = file_info(p)
     title_attr = p["title"].replace('"', "&quot;")
-    # Produs cu fișier real: se randează BLURAT (doar previzualizarea), cu lacăt; JS-ul comun (Caleido.applyLocks)
-    # îl deblochează — imagine clară, zoom și buton „Descarcă” în locul lui „Adaugă” — după ce apare într-o comandă.
+    # Schiță ilustrată: preview BLURAT + lacăt până la cumpărare. Preview pagină PDF: lizibil, fără lacăt.
+    locked = bool(f) and f["kind"] == "schita"
     photo = (
-        '<a class="photo-link" href="produs.html?id=%(id)d" title="Se deblochează după cumpărare">'
-        '<img class="photo" src="%(preview)s" alt="Previzualizare blurată: %(title)s" data-alt="%(title)s" '
+        '<a class="photo-link" href="produs.html?id=%(id)d" title="%(ptitle)s">'
+        '<img class="photo" src="%(preview)s" alt="Previzualizare: %(title)s" data-alt="%(title)s" '
         'loading="lazy" decoding="async" width="200" height="300" draggable="false"></a>\n        '
-        '<span class="lock">%(lock)s Previzualizare blurată</span>'
+        '%(lockspan)s'
         '<span class="owned-tag">%(check)s Achiziționat</span>'
-        % dict(id=p["id"], preview=f["preview"], title=title_attr, lock=svg("lock", 13, 2.2), check=svg("check", 12, 3))
+        % dict(id=p["id"], preview=f["preview"], title=title_attr, check=svg("check", 12, 3),
+               ptitle="Se deblochează după cumpărare" if locked else "Previzualizare",
+               lockspan=('<span class="lock">%s Previzualizare blurată</span>' % svg("lock", 13, 2.2)) if locked else "")
     ) if f else ""
     download = ""  # fișierul complet nu se publică; livrare pe e-mail după plată
     return """
@@ -914,8 +924,8 @@ def product_card(p):
         cat=p["cat"], lang=p["lang"], level=p["level"], fmt=p["fmt"], price=p["price"],
         title=p["title"], title_attr=title_attr, title_lower=p["title"].lower().replace('"', "&quot;"), id=p["id"], grad=grad, heart=svg("heart", 16, 2),
         badge=badge, old=old, icon=svg(p["icon"], 28, 1.7), cattitle=cat_title(p["cat"]), photo=photo, download=download,
-        has_img=" has-img locked" if f else "", cover_data=' data-id="%d"' % p["id"] if f else "",
-        locked_only=' data-locked-only="%d"' % p["id"] if f else "",
+        has_img=" has-img locked" if locked else (" has-img" if f else ""), cover_data=' data-id="%d"' % p["id"] if f else "",
+        locked_only=' data-locked-only="%d"' % p["id"] if locked else "",
         ficon=svg("file", 13, 2), gicon=svg("globe", 13, 2),
         pages=p["pages"], cart=svg("cart", 15, 2))
 
