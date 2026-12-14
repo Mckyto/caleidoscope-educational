@@ -81,7 +81,7 @@ def build_index():
                    for n, s, i in DOMAINS)
     langs = "".join('<a href="produse.html?lang=%s">%s</a>' % (l, l) for l in LANGS[:5])
     chips = "".join('<a class="chip" href="produse.html?q=%s">%s</a>' % (c, c)
-                    for c in ["exerciții", "eseuri", "limbi străine", "licență", "disertație", "audiobook"])
+                    for c in ["exerciții", "eseuri", "limbi străine", "licență", "disertație", "povești"])
     best = "".join(product_card(p) for p in sorted(PRODUCTS, key=lambda x: (x["badge"] != "Bestseller", x["id"]))[:8])
     new = "".join(product_card(p) for p in [p for p in PRODUCTS if p["badge"] == "Nou"] + sorted(PRODUCTS, key=lambda x: -x["id"])[:4])[:4] or ""
     new = "".join(product_card(p) for p in sorted(PRODUCTS, key=lambda x: (x["badge"] != "Nou", -x["id"]))[:4])
@@ -105,7 +105,7 @@ def build_index():
     <div>
       <span class="eyebrow" style="color:#C4B5FD">Caleidoscope Educational.ro</span>
       <h1>Tot ce ai nevoie pentru învățare, dezvoltare și succes!</h1>
-      <p class="lead">Materiale educaționale, cărți, exerciții, rezumate, eseuri, hărți, ghiduri, audiobooks și multe altele – pentru toate nivelurile și toate domeniile de interes.</p>
+      <p class="lead">Materiale educaționale: exerciții, povești, rezumate, eseuri, fișe de geografie, ghiduri și multe altele – pentru toate nivelurile și toate domeniile de interes.</p>
       <form class="searchbar" action="produse.html" method="get" role="search">
         <input type="search" name="q" placeholder='Caută resurse, de ex. rezumat Romeo și Julieta' aria-label="Caută resurse">
         <button type="submit">Caută</button>
@@ -194,8 +194,8 @@ def build_index():
                  ("__BEST__", best), ("__NEW__", new), ("__STEPS__", steps_html),
                  ("__STAR__", svg("star", 14, 2)), ("__ARROW__", ARROW)]:
         body = body.replace(k, v)
-    write("index.html", head("Caleidoscope Educational.ro — Resurse educaționale, cărți, exerciții, rezumate, eseuri, hărți, audiobookuri",
-                             "Tot ce ai nevoie pentru învățare, dezvoltare și succes: materiale educaționale, exerciții, rezumate, eseuri, hărți, ghiduri și audiobookuri.",
+    write("index.html", head("Caleidoscope Educational.ro — Resurse educaționale: exerciții, rezumate, eseuri, fișe de geografie și ghiduri",
+                             "Tot ce ai nevoie pentru învățare, dezvoltare și succes: materiale educaționale, exerciții, rezumate, eseuri, fișe de geografie și ghiduri.",
                              "home", page="") + body + footer())
 
 
@@ -323,7 +323,7 @@ def build_produse():
         body = body.replace(k, v)
     assert max_price <= 100, "Mărește max-ul slider-ului de preț"
     write("produse.html", head("Catalog resurse educaționale — Caleidoscope Educational.ro",
-                               "Catalog complet de resurse educaționale: exerciții, fișe de lucru, rezumate, eseuri, hărți, audiobookuri, ghiduri de licență.",
+                               "Catalog complet de resurse educaționale: exerciții, fișe de lucru, rezumate, eseuri, fișe de geografie, ghiduri de licență.",
                                "produse") + body + footer(SHOP_JS))
 
 
@@ -353,7 +353,7 @@ def build_categorii():
 </div></section>
 """.replace("__CATS__", cats).replace("__DOMS__", doms)
     write("categorii.html", head("Categorii de resurse educaționale — Caleidoscope Educational.ro",
-                                 "Categorii: cărți și materiale școlare, exerciții, povești, hărți, rezumate, eseuri, audiobookuri, licență și disertație.",
+                                 "Categorii: cărți și materiale școlare, exerciții, povești, geografie, rezumate, eseuri, licență și disertație.",
                                  "categorii") + body + footer())
 
 
@@ -369,7 +369,7 @@ def build_despre():
 <section><div class="wrap grid-2" style="align-items:center;gap:3rem">
   <div class="prose">
     <h2 style="margin-top:0">Povestea noastră</h2>
-    <p>Caleidoscope Educational a pornit dintr-o nevoie foarte simplă: materialele bune sunt împrăștiate, greu de găsit și rareori adaptate nivelului celui care învață. Am adunat într-un singur loc exerciții, povești, rezumate, eseuri, hărți, conspecte, vocabular în limbi străine și audiobookuri – organizate pe materii, clase și niveluri.</p>
+    <p>Caleidoscope Educational a pornit dintr-o nevoie foarte simplă: materialele bune sunt împrăștiate, greu de găsit și rareori adaptate nivelului celui care învață. Am adunat într-un singur loc exerciții, povești, rezumate, eseuri, fișe de geografie, conspecte și vocabular în limbi străine – organizate pe materii, clase și niveluri.</p>
     <p>Organizăm materialele pe materii, clase și niveluri, ca să găsești repede ce ai nevoie, cu previzualizare gratuită înainte de cumpărare.</p>
     <h3>Ce ne diferențiază</h3>
     <ul>
