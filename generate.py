@@ -678,7 +678,7 @@ var DATA=%s, SITE='%s';
       +'<span class="owned-tag" style="top:1rem">'+ico('check',12)+' Achiziționat</span>':'')
    +(p.badge?'<span class="tag" style="top:1rem;left:1rem">'+esc(p.badge)+'</span>':'')+(disc?'<span class="tag" style="top:1rem;right:1rem;left:auto;background:var(--pink);color:#fff">-'+disc+'%%</span>':'')
    +'<span class="fmt" style="bottom:1rem;right:1rem">'+esc(p.fmt)+'</span>'+(f?'':'<span class="cico" style="width:96px;height:96px">'+ico(p.icon,46)+'</span>')+'</div>'
-   +(f?'<div class="unlock-note" data-locked-only="'+p.id+'">'+ico('lock',18)+'<span><b>Conținut protejat.</b> Schița este afișată blurat. Imediat după cumpărare o poți vedea clar, în mărime completă (A3), și o poți descărca de aici sau din <a href="cont.html">contul tău</a>.</span></div>'
+   +(f?'<div class="unlock-note" data-locked-only="'+p.id+'">'+ico('lock',18)+'<span><b>Conținut protejat.</b> Schița este afișată blurat. Imediat după cumpărare o poți vedea clar, în mărime completă (A3), și o poți descărca de aici sau din <a href="cont.html">contul tău</a>.</span></div>':'')
    +'<div class="spec"><div><b>Format</b>'+esc(p.fmt)+'</div><div><b>Dimensiune</b>'+esc(p.pages)+'</div><div><b>Nivel</b>'+esc(p.level)+'</div><div><b>Limbă</b>'+esc(p.lang)+'</div></div>'
    +'<div class="tile" style="margin-top:1rem"><h3>Ce primești</h3><ul class="desc-list"><li>Fișier '+esc(p.fmt)+' — '+esc(p.pages)+', optimizat pentru print A4</li>'
    +(f?'<li>Previzualizare blurată gratuită; schița completă se trimite pe e-mail după confirmarea plății</li>':'<li>Extras gratuit (3 pagini) înainte de cumpărare</li>')
