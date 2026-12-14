@@ -5,6 +5,7 @@ Rulare:  python3 generate.py
 Toate paginile sunt scrise în directorul curent (rădăcina repo-ului, servită de GitHub Pages).
 """
 
+import base64
 import json
 from datetime import date
 
@@ -19,7 +20,8 @@ PRODUCTS_JSON = json.dumps(
     [dict({k: p[k] for k in ("id", "title", "cat", "lang", "level", "fmt", "pages", "price", "old", "badge", "icon")},
           preview=(file_info(p) or {}).get("preview", ""),
           preview_kind=(file_info(p) or {}).get("kind", ""),
-          cattitle=cat_title(p["cat"]), desc=DESCRIPTIONS.get(p["id"], CAT_DESC)) for p in PRODUCTS],
+          cattitle=cat_title(p["cat"]), desc=DESCRIPTIONS.get(p["id"], CAT_DESC),
+          includes=p.get("includes", []), download=p.get("download", "")) for p in PRODUCTS],
     ensure_ascii=False)
 GRADIENTS_JSON = json.dumps(GRADIENTS)
 
@@ -53,8 +55,8 @@ function cardHTML(x){
    +'<div class="card-body"><span class="cat">'+esc(x.cattitle)+'</span><h3><a href="produs.html?id='+x.id+'">'+esc(x.title)+'</a></h3>'
    +'<div class="meta"><span>'+ico('file',13)+' '+esc(x.pages)+'</span><span>'+ico('globe',13)+' '+esc(x.lang)+'</span><span class="level-pill">'+esc(x.level)+'</span></div>'
    +'</div>'
-   +'<div class="card-foot"><div class="price">'+x.price+' LEI '+(x.old?'<small>'+x.old+' LEI</small>':'')+'<div class="price-note">livrare pe e-mail după confirmarea plății</div></div>'
-   +'<button class="add" data-id="'+x.id+'" data-title="'+esc(x.title)+'" data-price="'+x.price+'"'+(locked?' data-locked-only="'+x.id+'"':'')+'>'+ico('cart',15)+' Adaugă</button>'
+   +'<div class="card-foot"><div class="price">'+(x.price===0&&x.download?'GRATUIT<div class="price-note">descărcare directă, fără cont</div>':x.price+' LEI '+(x.old?'<small>'+x.old+' LEI</small>':'')+'<div class="price-note">livrare pe e-mail după confirmarea plății</div>')+'</div>'
+   +(x.price===0&&x.download?'<a class="add" href="'+esc(x.download)+'" download>'+ico('download',15)+' Descarcă gratuit</a>':'<button class="add" data-id="'+x.id+'" data-title="'+esc(x.title)+'" data-price="'+x.price+'"'+(locked?' data-locked-only="'+x.id+'"':'')+'>'+ico('cart',15)+' Adaugă</button>')
    +'</div></article>';
 }
 """ % GRADIENTS_JSON
@@ -87,6 +89,7 @@ def build_index():
     best = "".join(product_card(p) for p in sorted(PRODUCTS, key=lambda x: (x["badge"] != "Bestseller", x["id"]))[:8])
     new = "".join(product_card(p) for p in [p for p in PRODUCTS if p["badge"] == "Nou"] + sorted(PRODUCTS, key=lambda x: -x["id"])[:4])[:4] or ""
     new = "".join(product_card(p) for p in sorted(PRODUCTS, key=lambda x: (x["badge"] != "Nou", -x["id"]))[:4])
+    bundles = "".join(product_card(p) for p in PRODUCTS if p["cat"] == "pachete")
 
     trust = [("bolt", "Acces rapid", "Găsești ușor ce ai nevoie"),
              ("lock", "Plată confirmată pe e-mail", "Detaliile de plată se confirmă după comandă"),
@@ -125,7 +128,7 @@ def build_index():
       <h2>Mai multă cunoaștere,<br>mai multe posibilități!</h2>
       <p>Învățăm azi, construim mâine! Alege resursa potrivită nivelului tău și transformă învățarea într-un proces simplu.</p>
       <div class="stats">
-        <div class="stat"><b>57</b><small>resurse în catalog</small></div>
+        <div class="stat"><b>__NPROD__</b><small>resurse în catalog</small></div>
         <div class="stat"><b>5</b><small>limbi străine</small></div>
         <div class="stat"><b>8</b><small>domenii</small></div>
       </div>
@@ -149,6 +152,17 @@ def build_index():
       <p>Descoperă o lume întreagă de resurse educaționale, într-un singur loc!</p>
     </div>
     <div class="cat-grid">__CATS__</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Pachete</span>
+      <h2>Pachete la preț redus + fișă gratuită</h2>
+      <p>Seturi de materiale cu circa 30% mai ieftine decât suma prețurilor individuale. Începe cu fișa gratuită BAC Română, descărcabilă direct.</p>
+    </div>
+    <div class="prod-grid">__BUNDLES__</div>
   </div>
 </section>
 
@@ -193,7 +207,7 @@ def build_index():
 </section>
 """
     for k, v in [("__CHIPS__", chips), ("__DOMS__", doms), ("__LANGS__", langs), ("__TRUST__", trust_html), ("__CATS__", cats),
-                 ("__BEST__", best), ("__NEW__", new), ("__STEPS__", steps_html),
+                 ("__BEST__", best), ("__NEW__", new), ("__BUNDLES__", bundles), ("__NPROD__", str(len(PRODUCTS))), ("__STEPS__", steps_html),
                  ("__STAR__", svg("star", 14, 2)), ("__ARROW__", ARROW)]:
         body = body.replace(k, v)
     write("index.html", head("Caleidoscope Educational.ro — Resurse educaționale: exerciții, rezumate, eseuri, fișe de geografie și ghiduri",
@@ -234,15 +248,15 @@ SHOP_JS = """
     cats.forEach(function(v){ chips.push(['cat',v,document.querySelector('input[name=cat][value="'+v+'"]').parentNode.textContent.replace(/\\d+$/,'').trim()]) });
     langs.forEach(function(v){ chips.push(['lang',v,v]) }); fmts.forEach(function(v){ chips.push(['fmt',v,v]) }); lvls.forEach(function(v){ chips.push(['level',v,v]) });
     if(q) chips.push(['q','', '„'+document.getElementById('q').value+'”']);
-    if(maxP<100) chips.push(['range','', 'până la '+maxP+' LEI']);
+    if(maxP<180) chips.push(['range','', 'până la '+maxP+' LEI']);
     chipsBox.innerHTML=chips.map(function(c){ return '<button class="chip" style="color:var(--violet);background:#F4F1FF;border-color:#DDD6FE" data-k="'+c[0]+'" data-v="'+c[1]+'">'+c[2]+' ✕</button>' }).join('');
     /* sincronizează URL-ul (fără reload) ca filtrele să poată fi partajate */
     if(push!==false){ var p=new URLSearchParams(); cats.forEach(function(v){p.append('cat',v)}); langs.forEach(function(v){p.append('lang',v)}); fmts.forEach(function(v){p.append('fmt',v)}); lvls.forEach(function(v){p.append('level',v)});
-      if(q) p.set('q',document.getElementById('q').value); if(maxP<100) p.set('max',maxP); if(sort!=='popular') p.set('sort',sort);
+      if(q) p.set('q',document.getElementById('q').value); if(maxP<180) p.set('max',maxP); if(sort!=='popular') p.set('sort',sort);
       var qs=p.toString(); history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')); }
   }
   chipsBox.addEventListener('click',function(e){ var b=e.target.closest('.chip'); if(!b) return;
-    if(b.dataset.k==='q'){ document.getElementById('q').value='' } else if(b.dataset.k==='range'){ document.getElementById('range').value=100; document.getElementById('rangeVal').textContent='100 LEI' }
+    if(b.dataset.k==='q'){ document.getElementById('q').value='' } else if(b.dataset.k==='range'){ document.getElementById('range').value=180; document.getElementById('rangeVal').textContent='180 LEI' }
     else { var i=document.querySelector('input[name='+b.dataset.k+'][value="'+b.dataset.v+'"]'); if(i) i.checked=false } apply(); });
   document.querySelectorAll('.filters input[type=checkbox]').forEach(function(i){ i.addEventListener('change',apply) });
   document.getElementById('range').addEventListener('input',function(){ document.getElementById('rangeVal').textContent=this.value+' LEI'; apply(); });
@@ -250,7 +264,7 @@ SHOP_JS = """
   document.getElementById('sort').addEventListener('change',apply);
   document.getElementById('reset').addEventListener('click',function(){
     document.querySelectorAll('.filters input[type=checkbox]').forEach(function(i){i.checked=false});
-    document.getElementById('range').value=100; document.getElementById('rangeVal').textContent='100 LEI';
+    document.getElementById('range').value=180; document.getElementById('rangeVal').textContent='180 LEI';
     document.getElementById('q').value=''; document.getElementById('sort').value='popular'; apply();
   });
   var ft=document.getElementById('filtersToggle'), fl=document.querySelector('.filters');
@@ -298,8 +312,8 @@ def build_produse():
     <div class="fgroup"><h4>Nivel</h4>__LVLS__</div>
     <div class="fgroup"><h4>Format</h4>__FMTS__</div>
     <div class="fgroup">
-      <h4>Preț maxim: <span id="rangeVal">100 LEI</span></h4>
-      <input type="range" id="range" min="15" max="100" value="100" aria-label="Preț maxim" style="width:100%;accent-color:#6D28D9">
+      <h4>Preț maxim: <span id="rangeVal">180 LEI</span></h4>
+      <input type="range" id="range" min="0" max="180" value="180" aria-label="Preț maxim" style="width:100%;accent-color:#6D28D9">
     </div>
     <button class="btn btn-ghost btn-sm" id="reset" style="width:100%;justify-content:center;margin-top:.6rem">Resetează filtrele</button>
   </aside>
@@ -323,7 +337,7 @@ def build_produse():
 """
     for k, v in [("__CATS__", cats), ("__LANGS__", langs), ("__FMTS__", fmts), ("__LVLS__", lvls), ("__CARDS__", cards), ("__N__", str(len(PRODUCTS)))]:
         body = body.replace(k, v)
-    assert max_price <= 100, "Mărește max-ul slider-ului de preț"
+    assert max_price <= 180, "Mărește max-ul slider-ului de preț"
     write("produse.html", head("Catalog resurse educaționale — Caleidoscope Educational.ro",
                                "Catalog complet de resurse educaționale: exerciții, fișe de lucru, rezumate, eseuri, fișe de geografie, ghiduri de licență.",
                                "produse") + body + footer(SHOP_JS))
@@ -386,7 +400,7 @@ def build_despre():
       <h2>„Mai multă cunoaștere, mai multe posibilități!”</h2>
       <p>Învățăm azi, construim mâine. Fiecare resursă pe care o descarci este un pas mic, dar sigur, spre obiectivul tău.</p>
       <div class="stats" style="margin-top:1.4rem">
-        <div class="stat" style="background:rgba(255,255,255,.15)"><b style="color:#fff">57</b><small style="color:rgba(255,255,255,.85)">resurse în catalog</small></div>
+        <div class="stat" style="background:rgba(255,255,255,.15)"><b style="color:#fff">__NPROD__</b><small style="color:rgba(255,255,255,.85)">resurse în catalog</small></div>
         <div class="stat" style="background:rgba(255,255,255,.15)"><b style="color:#fff">8</b><small style="color:rgba(255,255,255,.85)">domenii</small></div>
         <div class="stat" style="background:rgba(255,255,255,.15)"><b style="color:#fff">5</b><small style="color:rgba(255,255,255,.85)">limbi străine</small></div>
       </div>
@@ -397,7 +411,7 @@ def build_despre():
   <div class="sec-head"><span class="eyebrow">Valorile noastre</span><h2>Cum lucrăm</h2></div>
   <div class="grid-4">__TILES__</div>
 </div></section>
-""".replace("__TILES__", tiles).replace("__C__", CHECK)
+""".replace("__TILES__", tiles).replace("__C__", CHECK).replace("__NPROD__", str(len(PRODUCTS)))
     write("despre.html", head("Despre noi — Caleidoscope Educational.ro",
                               "Cine suntem, cum selectăm resursele educaționale și de ce materialele noastre sunt diferite.", "despre") + body + footer())
 
@@ -675,6 +689,10 @@ var DATA=%s, SITE='%s';
      clară, linkul de zoom și butoanele de descărcare de îndată ce produsul apare într-o comandă. */
   var f=Caleido.fileFor(p.id);
   var locked = false;
+  var free = (p.price===0 && p.download);
+  var inc = (p.includes&&p.includes.length) ? '<div class="tile" style="margin-top:1.2rem"><h3>Ce conține pachetul</h3><ul class="desc-list">'
+    + p.includes.map(function(iid){ var q=DATA.filter(function(x){return x.id===iid})[0]; return q?'<li><a href="produs.html?id='+q.id+'" style="color:var(--violet);font-weight:650">'+esc(q.title)+'</a> — '+q.price+' LEI individual</li>':'' }).join('')
+    + '</ul><p style="margin-top:.7rem;color:var(--muted);font-size:.9rem">Cumpărate separat: '+p.old+' LEI. În pachet: '+p.price+' LEI. Primești toate fișierele pe e-mail, după confirmarea plății.</p></div>' : '';
   box.innerHTML=
    '<div class="grid-2" style="align-items:start;gap:2.4rem">'
    +'<div><div class="cover'+(f?' has-img'+(locked?' locked':'')+'" data-id="'+p.id+'"':'"')+' style="height:340px;border-radius:22px;background:'+(G[p.icon]||G.file)+'">'
@@ -690,23 +708,26 @@ var DATA=%s, SITE='%s';
    +'<li>Actualizări gratuite timp de 12 luni</li><li>Licență de utilizare personală / o clasă</li><li>Factură fiscală automată pe e-mail</li></ul></div></div>'
    +'<div><a href="produse.html?cat='+p.cat+'" class="eyebrow">'+esc(p.cattitle)+'</a>'
    +'<h1 style="font-size:1.75rem;font-weight:800;margin:.5rem 0 .6rem;line-height:1.2;letter-spacing:-.01em">'+esc(p.title)+'</h1>'
-   +'<div class="price" style="font-size:2.1rem;margin:1rem 0 .3rem;display:flex;align-items:baseline;gap:.7rem">'+p.price+' LEI '+(p.old?'<small style="font-size:1rem;display:inline">'+p.old+' LEI</small>':'')+'</div>'
-   +'<div class="price-note">Preț în RON · detaliile de plată se confirmă pe e-mail · livrare pe e-mail după confirmare</div>'
+   +'<div class="price" style="font-size:2.1rem;margin:1rem 0 .3rem;display:flex;align-items:baseline;gap:.7rem">'+(free?'GRATUIT':p.price+' LEI '+(p.old?'<small style="font-size:1rem;display:inline">'+p.old+' LEI</small>':''))+'</div>'
+   +'<div class="price-note">'+(free?'Descărcare directă, fără cont și fără e-mail.':'Preț în RON · detaliile de plată se confirmă pe e-mail · livrare pe e-mail după confirmare')+'</div>'
    +'<div id="cumpara" style="display:flex;gap:.6rem;margin:1.4rem 0;flex-wrap:wrap;align-items:center;scroll-margin-top:110px">'
-   +'<div class="qty" style="height:46px"><button id="qm" aria-label="Scade">−</button><span id="qv">1</span><button id="qp" aria-label="Crește">+</button></div>'
-   +'<button class="btn btn-primary" id="addBig" style="padding:.85rem 1.5rem">'+ico('cart',18)+' Adaugă în coș</button>'
+   +(free?'<a class="btn btn-primary" style="padding:.85rem 1.5rem" href="'+esc(p.download)+'" download>'+ico('download',18)+' Descarcă fișa gratuită (PDF)</a>'
+         :'<div class="qty" style="height:46px"><button id="qm" aria-label="Scade">−</button><span id="qv">1</span><button id="qp" aria-label="Crește">+</button></div>'
+          +'<button class="btn btn-primary" id="addBig" style="padding:.85rem 1.5rem">'+ico('cart',18)+' Adaugă în coș</button>')
    +'<button class="btn btn-ghost wish" id="wishBig" data-id="'+p.id+'" style="position:static;width:auto;height:auto;border-radius:999px;background:#fff">'+ico('heart',18)+' <span>'+(wished?'La favorite':'Favorite')+'</span></button></div>'
    +'<div class="tile"><h3>Descriere</h3><p style="margin-top:.5rem;color:var(--ink-2)">'+esc(p.desc)+'</p>'
-   +'<p style="margin-top:.7rem;color:var(--muted);font-size:.9rem">Detaliile de plată se confirmă pe e-mail după plasarea comenzii; după confirmarea plății, primești fișierele pe e-mail.</p></div>'
+   +(free?'<p style="margin-top:.7rem"><a href="produs.html?id=57" style="color:var(--violet);font-weight:700">Vezi Pachetul Bac Română — 89 LEI în loc de 125 LEI →</a></p>'
+         :'<p style="margin-top:.7rem;color:var(--muted);font-size:.9rem">Detaliile de plată se confirmă pe e-mail după plasarea comenzii; după confirmarea plății, primești fișierele pe e-mail.</p>')+'</div>'
+   +inc
    +'<div class="faq" style="margin-top:1.2rem"><details open><summary>Cum folosesc materialul?</summary><p>Îl descarci, îl poți tipări sau folosi pe tabletă/laptop. Este optimizat pentru print A4.</p></details>'
    +'<details><summary>Pot folosi materialul la clasă?</summary><p>Da, la nivelul unei clase. Pentru școli oferim licențe extinse — vezi pagina de contact.</p></details>'
    +'<details><summary>Lucrările sunt gata de predat?</summary><p>Nu. Oferim ghiduri, structuri și instrumente de lucru, nu lucrări redactate integral.</p></details></div>'
    +'<div style="margin-top:1rem;font-size:.85rem;color:var(--muted)">Distribuie: <a href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href)+'" target="_blank" rel="noopener" style="color:var(--violet);font-weight:700">Facebook</a> · <a href="https://wa.me/?text='+encodeURIComponent(p.title+' '+location.href)+'" target="_blank" rel="noopener" style="color:var(--violet);font-weight:700">WhatsApp</a> · <a href="#" id="copyLink" style="color:var(--violet);font-weight:700">Copiază linkul</a></div>'
    +'</div></div>';
   var q=1, qv=document.getElementById('qv');
-  document.getElementById('qm').onclick=function(){ q=Math.max(1,q-1); qv.textContent=q };
+  if(qv){ document.getElementById('qm').onclick=function(){ q=Math.max(1,q-1); qv.textContent=q };
   document.getElementById('qp').onclick=function(){ q=Math.min(20,q+1); qv.textContent=q };
-  document.getElementById('addBig').onclick=function(){ Caleido.addToCart(p.id,p.title,p.price,q) };
+  document.getElementById('addBig').onclick=function(){ Caleido.addToCart(p.id,p.title,p.price,q) }; }
   document.getElementById('copyLink').onclick=function(e){ e.preventDefault(); navigator.clipboard&&navigator.clipboard.writeText(location.href).then(function(){ Caleido.toast('Link copiat!') }) };
   window.addEventListener('wish:change',function(){ document.querySelector('#wishBig span').textContent=Caleido.getWish().indexOf(String(p.id))>-1?'La favorite':'Favorite' });
   /* recent vizualizate (max 8) */
@@ -899,10 +920,53 @@ def build_404():
     write("404.html", html)
 
 
+
+# ------------------------------------------------------------------ FIȘĂ GRATUITĂ (descărcare PDF înglobat)
+def build_fisa_gratuita():
+    """Pagina de descărcare a fișei gratuite. PDF-ul e înglobat base64 (fișier text,
+    publicabil prin conectorul GitHub) și descărcat ca PDF real, fără cont/e-mail."""
+    with open("uploads/fisa-gratuita-bac-romana-10-idei-eseu.pdf", "rb") as f:
+        b64 = base64.b64encode(f.read()).decode()
+    body = page_head("Fișă gratuită BAC Română", "Fișă gratuită",
+                     "10 idei de eseu pe o pagină: Moromeții, Ion, Moara cu noroc, Plumb, O scrisoare pierdută — tema și câte 2 idei de argumentare pentru fiecare.") + """
+<section><div class="wrap" style="max-width:760px;text-align:center">
+  <img src="uploads/preview/id-64-fisa-gratuita-bac-romana.svg" alt="Previzualizare fișă gratuită BAC Română" style="max-width:420px;width:100%;margin:0 auto 1.4rem;border:1px solid var(--line);border-radius:14px">
+  <p><button class="btn btn-primary" id="dlFisa" style="padding:.9rem 1.7rem">Descarcă fișa gratuită (PDF, 1 pagină)</button></p>
+  <p style="color:var(--muted);margin-top:.8rem">Descărcare directă, fără cont și fără adresă de e-mail. Dacă descărcarea nu pornește automat, apasă butonul.</p>
+  <div class="cta-band" style="margin-top:2.4rem">
+    <h2>Vrei eseurile complete?</h2>
+    <p>Pachetul Bac Română: 6 materiale (eseuri-model, fișe de studiu și schița ilustrată „Plumb”) — 89 LEI în loc de 125 LEI.</p>
+    <a class="btn btn-white" href="produs.html?id=57">Vezi Pachetul Bac Română</a>
+  </div>
+</div></section>
+"""
+    js = """
+<script>
+(function(){
+  var B64="__B64__";
+  function descarca(){
+    var bin=atob(B64), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
+    var a=document.createElement("a"); a.href=url;
+    a.download="fisa-gratuita-bac-romana-10-idei-eseu.pdf";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url) }, 4000);
+  }
+  document.getElementById("dlFisa").onclick=descarca;
+  setTimeout(descarca, 600);
+})();
+</script>
+""".replace("__B64__", b64)
+    write("fisa-gratuita.html", head("Fișă gratuită BAC Română: 10 idei de eseu pe o pagină — Caleidoscope Educational.ro",
+          "Descarcă gratuit fișa de studiu BAC Română: 5 opere, tema și câte 2 idei de argumentare, pe o pagină A4 printabilă.",
+          "produse", page="fisa-gratuita.html") + body + footer(js))
+
+
 def build_seo_files():
     today = date.today().isoformat()
     pages = [("", "1.0", "weekly"), ("produse.html", "0.9", "weekly"), ("categorii.html", "0.8", "monthly"), ("despre.html", "0.5", "yearly"),
-             ("blog.html", "0.6", "weekly"), ("contact.html", "0.5", "yearly"), ("termeni.html", "0.3", "yearly")]
+             ("blog.html", "0.6", "weekly"), ("fisa-gratuita.html", "0.8", "monthly"), ("contact.html", "0.5", "yearly"), ("termeni.html", "0.3", "yearly")]
     pages += [("produs.html?id=%d" % p["id"], "0.7", "monthly") for p in PRODUCTS]
     pages += [("produse.html?cat=%s" % s, "0.6", "weekly") for s, t, d, i, g in CATEGORIES]
     urls = "".join('  <url><loc>%s%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority></url>\n'
@@ -927,5 +991,6 @@ if __name__ == "__main__":
     build_termeni()
     build_cont()
     build_404()
+    build_fisa_gratuita()
     build_seo_files()
     print("Toate paginile au fost generate complet!")

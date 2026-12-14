@@ -433,6 +433,7 @@ CATEGORIES = [
     ("licenta-si-disertatie", "Licență și disertație", "Ghiduri, structuri, bibliografii, teme", "cap", "linear-gradient(135deg,#1D4ED8,#3B82F6)"),
     ("literatura-de-specialitate", "Literatură de specialitate", "Sinteze și ghiduri de studiu pe domenii", "lib", "linear-gradient(135deg,#B45309,#F59E0B)"),
     ("planuri-de-lucru-stiintifice", "Planuri de lucru științifice", "Modele de plan, metodologie, etape", "science", "linear-gradient(135deg,#0F766E,#14B8A6)"),
+    ("pachete", "Pachete", "Seturi de materiale la preț redus față de suma individuală", "star", "linear-gradient(135deg,#6D28D9,#EC4899)"),
     ("si-multe-altele", "Și multe altele...", "Resurse personalizate la cerere", "star", "linear-gradient(135deg,#DB2777,#F472B6)"),
 ]
 
@@ -504,6 +505,15 @@ PRODUCTS = [
     dict(id=54, title="300 de termeni psihologici: definiții + exemple de utilizare", cat="literatura-de-specialitate", lang="Română", level="Studenți", fmt="PDF", pages="20 pagini", price=59, old=0, badge="", icon="brain"),
     dict(id=55, title="Sinteze de Fizică clasa a X-a + 50 de probleme rezolvate", cat="carti-si-materiale-scolare", lang="Română", level="Liceu", fmt="PDF", pages="14 pagini", price=45, old=0, badge="", icon="book"),
     dict(id=56, title="Chimie clasa a XI-a: sinteze + 60 de probleme rezolvate", cat="carti-si-materiale-scolare", lang="Română", level="Liceu", fmt="PDF", pages="15 pagini", price=49, old=0, badge="", icon="book"),
+    # --- Pachete (2026-12-15, aprobate de proprietar): old = suma prețurilor individuale ---
+    dict(id=57, title="Pachet Bac Română — eseuri și fișe de studiu (6 materiale)", cat="pachete", lang="Română", level="Bac", fmt="Pachet", pages="6 materiale", price=89, old=125, badge="Pachet", icon="star", includes=[7, 29, 38, 39, 40, 36]),
+    dict(id=58, title="Pachet Bac complet — Română + Matematică + Geografie (8 materiale)", cat="pachete", lang="Română", level="Bac", fmt="Pachet", pages="8 materiale", price=139, old=199, badge="Pachet", icon="star", includes=[7, 29, 38, 39, 40, 36, 27, 47]),
+    dict(id=59, title="Pachet Gimnaziu — Matematică clasele a V-a, a VI-a și a VIII-a (3 materiale)", cat="pachete", lang="Română", level="Primar/Gimnaziu", fmt="Pachet", pages="3 materiale", price=79, old=112, badge="Pachet", icon="star", includes=[10, 42, 26]),
+    dict(id=60, title="Pachet Primar — fișe și povești (4 materiale)", cat="pachete", lang="Română", level="Primar", fmt="Pachet", pages="4 materiale", price=99, old=139, badge="Pachet", icon="star", includes=[11, 13, 44, 45]),
+    dict(id=61, title="Pachet Licență Psihologie — de la temă la redactare (5 materiale)", cat="pachete", lang="Română", level="Studenți", fmt="Pachet", pages="5 materiale", price=179, old=251, badge="Pachet", icon="star", includes=[18, 20, 33, 50, 51]),
+    dict(id=62, title="Pachet Limbi străine de la zero — Engleză, Franceză, Spaniolă, Germană (4 materiale)", cat="pachete", lang="Engleză", level="A1–A2", fmt="Pachet", pages="4 materiale", price=129, old=178, badge="Pachet", icon="star", includes=[1, 2, 3, 4]),
+    dict(id=63, title="Pachet Liceu științe — Biologie, Fizică, Chimie (3 materiale)", cat="pachete", lang="Română", level="Liceu", fmt="Pachet", pages="3 materiale", price=99, old=139, badge="Pachet", icon="star", includes=[25, 55, 56]),
+    dict(id=64, title="Fișă gratuită BAC Română: 10 idei de eseu pe o pagină", cat="pachete", lang="Română", level="Bac", fmt="PDF", pages="1 pagină", price=0, old=0, badge="Gratuit", icon="star", download="fisa-gratuita.html"),
 ]
 
 # --- Produse adăugate din panoul de administrare (admin.html -> admin/produse-admin.json) ---
@@ -581,6 +591,14 @@ DESCRIPTIONS = {
     54: "Glosar de studiu cu 300 de termeni psihologici esențiali, grupați pe domenii, fiecare cu definiție scurtă și exemplu, pentru elevi, studenți și profesioniști la început de drum.",
     55: "Primești sinteze de termodinamică, electricitate și optică, plus 50 de probleme cu rezolvări complete.",
     56: "Primești sinteze despre hidrocarburi și grupe funcționale, calcule cu moli, concentrații și pH, plus 60 de probleme cu rezolvări.",
+    57: "Tot ce-ți trebuie pentru subiectul de eseu, într-un singur pachet: eseuri-model complete pentru „Moromeții”, „Ion” și „O scrisoare pierdută”, fișe de studiu pentru „Moara cu noroc” și „Fuga” de Bacovia, plus schița ilustrată A3 „Plumb”. Primești toate cele 6 fișiere pe e-mail, după confirmarea plății. Previzualizarea arată prima pagină a unuia dintre materialele incluse.",
+    58: "Pachetul Bac Română complet (6 materiale: eseuri și fișe pentru Moromeții, Ion, O scrisoare pierdută, Moara cu noroc, Fuga, Plumb) plus Bac Matematică — 20 de probleme rezolvate pas cu pas — și Geografie economică pentru bac, cu 20 de întrebări. Primești toate cele 8 fișiere pe e-mail, după confirmarea plății. Previzualizarea arată prima pagină a unuia dintre materialele incluse.",
+    59: "Trei culegeri de exerciții cu barem pentru gimnaziu: Matematică clasa a V-a (100 de exerciții), clasa a VI-a — fracții și procente (100 de exerciții) și clasa a VIII-a (100 de exerciții de algebră și geometrie). Primești toate cele 3 fișiere pe e-mail, după confirmarea plății. Previzualizarea arată prima pagină a unuia dintre materialele incluse.",
+    60: "Pentru părinți și învățători: Limba română clasele I–IV (60 de exerciții), 8 povești educative cu exerciții de înțelegere, 12 povești despre prietenie și ghidul de comentariu pentru cărți de lectură clasa a V-a, cu 12 fișe. Primești toate cele 4 fișiere pe e-mail, după confirmarea plății. Previzualizarea arată prima pagină a unuia dintre materialele incluse.",
+    61: "Traseul complet al lucrării de licență în Psihologie: cum alegi tema, 90 de teme propuse, ghidul APA 7 cu 60 de exemple, cum redactezi un referat și metodologia cercetării (chestionare, eșantionare, analize de bază). Ghiduri de studiu, ca să-ți construiești singur lucrarea. Primești toate cele 5 fișiere pe e-mail, după confirmarea plății. Previzualizarea arată prima pagină a unuia dintre materialele incluse.",
+    62: "Patru limbi de la zero, într-un singur pachet: Engleză A1–A2 (120 de exerciții + vocabular), Franceză (500 de cuvinte esențiale), Spaniolă de la zero (20 de lecții cu dialoguri) și Germană A1 (vocabular pe teme + 40 de exerciții cu cheie). Primești toate cele 4 fișiere pe e-mail, după confirmarea plății. Previzualizarea arată prima pagină a unuia dintre materialele incluse.",
+    63: "Științele de liceu, la pachet: Sinteze de Biologie clasa a XII-a (10 unități + 50 de întrebări), Fizică clasa a X-a (sinteze + 50 de probleme rezolvate) și Chimie clasa a XI-a (sinteze + 60 de probleme rezolvate). Primești toate cele 3 fișiere pe e-mail, după confirmarea plății. Previzualizarea arată prima pagină a unuia dintre materialele incluse.",
+    64: "Fișă gratuită, descărcabilă direct, fără cont: pentru 5 opere din programa de bacalaureat (Moromeții, Ion, Moara cu noroc, Plumb, O scrisoare pierdută) ai tema în o frază și câte 2 idei de argumentare — 10 idei de eseu pe o singură pagină A4, gata de printat și recapitula rapid. Pentru eseurile complete, vezi Pachetul Bac Română.",
 }
 
 CAT_DESC = "Material educațional digital, structurat pe capitole, cu explicații pas cu pas și, unde e cazul, exerciții cu cheie de răspunsuri."
@@ -902,7 +920,14 @@ def product_card(p):
                ptitle="Se deblochează după cumpărare" if locked else "Previzualizare",
                lockspan=('<span class="lock">%s Previzualizare blurată</span>' % svg("lock", 13, 2.2)) if locked else "")
     ) if f else ""
-    download = ""  # fișierul complet nu se publică; livrare pe e-mail după plată
+    # Produs gratuit (price=0, cu `download`): fișierul e public, descărcare directă.
+    # Restul: fișierul complet nu se publică; livrare pe e-mail după plată.
+    free = (p["price"] == 0 and p.get("download"))
+    price_html = ('GRATUIT<div class="price-note">descărcare directă, fără cont</div>' if free
+                  else '%d LEI %s<div class="price-note">livrare pe e-mail după confirmarea plății</div>' % (p["price"], old))
+    action = ('<a class="add" href="%s">%s Descarcă gratuit</a>' % (p["download"], svg("download", 15, 2)) if free
+              else '<button class="add" data-id="%d" data-title="%s" data-price="%d"%s>%s Adaugă</button>'
+                   % (p["id"], title_attr, p["price"], ' data-locked-only="%d"' % p["id"] if locked else "", svg("cart", 15, 2)))
     return """
     <article class="card reveal" data-id="%(id)d" data-cat="%(cat)s" data-lang="%(lang)s" data-level="%(level)s" data-fmt="%(fmt)s" data-price="%(price)d" data-title="%(title_lower)s">
       <div class="cover%(has_img)s"%(cover_data)s style="background:%(grad)s">
@@ -917,13 +942,13 @@ def product_card(p):
         <div class="meta"><span>%(ficon)s %(pages)s</span><span>%(gicon)s %(lang)s</span><span class="level-pill">%(level)s</span></div>
       </div>
       <div class="card-foot">
-        <div class="price">%(price)d LEI %(old)s<div class="price-note">livrare pe e-mail după confirmarea plății</div></div>
-        <button class="add" data-id="%(id)d" data-title="%(title_attr)s" data-price="%(price)d"%(locked_only)s>%(cart)s Adaugă</button>%(download)s
+        <div class="price">%(price_html)s</div>
+        %(action)s
       </div>
-    </article>""" % dict(
+    </article>""" % dict(price_html=price_html, action=action,
         cat=p["cat"], lang=p["lang"], level=p["level"], fmt=p["fmt"], price=p["price"],
         title=p["title"], title_attr=title_attr, title_lower=p["title"].lower().replace('"', "&quot;"), id=p["id"], grad=grad, heart=svg("heart", 16, 2),
-        badge=badge, old=old, icon=svg(p["icon"], 28, 1.7), cattitle=cat_title(p["cat"]), photo=photo, download=download,
+        badge=badge, old=old, icon=svg(p["icon"], 28, 1.7), cattitle=cat_title(p["cat"]), photo=photo,
         has_img=" has-img locked" if locked else (" has-img" if f else ""), cover_data=' data-id="%d"' % p["id"] if f else "",
         locked_only=' data-locked-only="%d"' % p["id"] if locked else "",
         ficon=svg("file", 13, 2), gicon=svg("globe", 13, 2),
